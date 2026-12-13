@@ -17,7 +17,7 @@ export default function Chatbot() {
   const [badge, setBadge] = useState(true);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState([{ role: 'assistant', content: 'Assalam o Alaikum! 👋 Main NCBA&E ka AI assistant hn. Portal, admission, programs, timetable ya fee ke bare mein poochein.', at: time() }]);
+  const [messages, setMessages] = useState([{ role: 'assistant', content: 'Hello! 👋 I\'m the NCBA&E AI assistant. Ask me about the portal, admissions, programs, timetable or fees.', at: time() }]);
   const box = useRef(null);
 
   useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: 'smooth' }); }, [messages, loading, open]);
@@ -31,11 +31,11 @@ export default function Chatbot() {
       const { reply } = await api('/chat', { method: 'POST', body: { messages: next.map(({ role, content }) => ({ role, content })) } });
       setMessages((m) => [...m, { role: 'assistant', content: reply, at: time() }]);
     } catch {
-      setMessages((m) => [...m, { role: 'assistant', content: 'Oops! Kuch masla aa gaya. Dobara try karein.', at: time() }]);
+      setMessages((m) => [...m, { role: 'assistant', content: 'Oops! Something went wrong. Please try again.', at: time() }]);
     } finally { setLoading(false); }
   };
 
-  const chips = loggedInUser ? ['Mera timetable', 'Meri fee', 'Mere subjects'] : ['Admission kaise len?', 'Programs list', 'Contact'];
+  const chips = loggedInUser ? ['My timetable', 'My fees', 'My subjects'] : ['How do I apply?', 'Programs list', 'Contact'];
 
   return (
     <>
