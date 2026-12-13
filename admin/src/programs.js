@@ -1,0 +1,21 @@
+export const PROGRAMS = [
+ "Computer Science",
+ "Electrical Engineering",
+ "Business Administration",
+ "Software Engineering",
+ "Information Technology",
+ "Data Science",
+ "Artificial Intelligence",
+ "Cyber Security",
+ "Accounting and Finance",
+ "Economics",
+ "Commerce",
+ "Mathematics",
+ "Physics",
+ "Chemistry",
+ "Statistics",
+ "English Literature & Linguistics",
+ "Psychology",
+ "Mass Communication",
+ "Education"
+];

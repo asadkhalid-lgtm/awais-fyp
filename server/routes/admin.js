@@ -1,0 +1,99 @@
+import { Router } from 'express';
+import { requireAuth } from '../middleware/auth.js';
+import { User, StudentDetail, Subject, Timetable, Notice, Attendance, Result, Fee } from '../models/index.js';
+
+const r = Router();
+r.use(requireAuth('admin'));
+
+r.get('/stats', async (_req, res) => {
+  const [users, details, subjects, timetable, notices, att, results, fees] = await Promise.all([
+    User.find({ role: 'student' }).select('registrationStatus semester createdAt').lean(),
+    StudentDetail.find().select('user programSelection').lean(),
+    Subject.find().select('program').lean(), Timetable.countDocuments(), Notice.countDocuments(),
+    Attendance.find().lean(), Result.find().lean(), Fee.find().lean(),
+  ]);
+  const count = (arr, key) => arr.reduce((m, x) => { const k = typeof key === 'function' ? key(x) : x[key]; m[k] = (m[k] || 0) + 1; return m; }, {});
+  const status = count(users, 'registrationStatus');
+  const ids = new Set(users.map((u) => String(u._id)));
+  const byProgram = count(details.filter((d) => ids.has(String(d.user))), 'programSelection');
+  const bySemester = count(users.filter((u) => u.registrationStatus === 'approved'), 'semester');
+  const subjectsByProgram = count(subjects, 'program');
+
+  const months = [...Array(6)].map((_, i) => { const d = new Date(); d.setMonth(d.getMonth() - (5 - i), 1); return { key: `${d.getFullYear()}-${d.getMonth()}`, label: d.toLocaleString('en', { month: 'short' }), value: 0 }; });
+  users.forEach((u) => { const d = new Date(u.createdAt); const m = months.find((x) => x.key === `${d.getFullYear()}-${d.getMonth()}`); if (m) m.value++; });
+
+  const attended = att.reduce((s, a) => s + a.attended, 0), held = att.reduce((s, a) => s + a.totalClasses, 0);
+  const perStudent = {};
+  att.forEach((a) => { const p = (perStudent[a.student] ||= { a: 0, t: 0 }); p.a += a.attended; p.t += a.totalClasses; });
+  const below75 = Object.values(perStudent).filter((p) => p.t && (p.a / p.t) * 100 < 75).length;
+
+  const totals = results.map((r) => r.midterm + r.sessional + r.final);
+  const grade = (p) => (p >= 80 ? 'A' : p >= 70 ? 'B' : p >= 60 ? 'C' : p >= 50 ? 'D' : 'F');
+  const grades = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+  totals.forEach((p) => grades[grade(p)]++);
+
+  const sum = (arr) => arr.reduce((s, f) => s + f.amount, 0);
+  const paid = fees.filter((f) => f.status === 'paid'), unpaid = fees.filter((f) => f.status !== 'paid');
+  res.json({
+    students: users.length, pending: status.pending || 0, approved: status.approved || 0, incomplete: status.incomplete || 0,
+    subjects: subjects.length, timetable, notices,
+    byProgram, bySemester, subjectsByProgram, monthly: months.map(({ label, value }) => ({ label, value })),
+    attendance: { avg: held ? Math.round((attended / held) * 100) : 0, records: att.length, studentsBelow75: below75 },
+    results: { records: results.length, avg: totals.length ? Math.round(totals.reduce((s, n) => s + n, 0) / totals.length) : 0, passRate: totals.length ? Math.round((totals.filter((n) => n >= 50).length / totals.length) * 100) : 0, grades },
+    fees: { paid: sum(paid), unpaid: sum(unpaid), paidCount: paid.length, unpaidCount: unpaid.length },
+  });
+});
+
+r.get('/students', async (_req, res) => {
+  const users = await User.find({ role: 'student' }).select('-password').sort('-createdAt').lean();
+  const details = await StudentDetail.find({ user: { $in: users.map((u) => u._id) } }).lean();
+  const map = Object.fromEntries(details.map((d) => [String(d.user), d]));
+  res.json(users.map((u) => ({ ...u, studentDetail: map[String(u._id)] || null })));
+});
+
+r.patch('/students/:id/status', async (req, res) => {
+  const { newStatus, semester } = req.body;
+  if (!['incomplete', 'pending', 'approved'].includes(newStatus)) return res.status(400).json({ message: 'Invalid status.' });
+  const update = { registrationStatus: newStatus };
+  if (semester) update.semester = Number(semester);
+  const user = await User.findOneAndUpdate({ _id: req.params.id, role: 'student' }, update, { new: true }).select('-password');
+  if (!user) return res.status(404).json({ message: 'Student not found.' });
+  res.json({ message: `Status updated to ${newStatus}`, user });
+});
+
+r.patch('/students/:id/semester', async (req, res) => {
+  const semester = Number(req.body.semester);
+  if (!(semester >= 1 && semester <= 8)) return res.status(400).json({ message: 'Semester must be 1-8.' });
+  const user = await User.findOneAndUpdate({ _id: req.params.id, role: 'student' }, { semester }, { new: true }).select('-password');
+  res.json({ message: 'Semester updated', user });
+});
+
+r.delete('/students/:id', async (req, res) => {
+  const id = req.params.id;
+  await Promise.all([StudentDetail.deleteOne({ user: id }), Attendance.deleteMany({ student: id }), Result.deleteMany({ student: id }), Fee.deleteMany({ student: id })]);
+  await User.deleteOne({ _id: id, role: 'student' });
+  res.json({ message: 'Student deleted.' });
+});
+
+// Generic CRUD for the rest of the admin modules
+const crud = (path, Model, { populate = '', sort = '-createdAt' } = {}) => {
+  r.get(`/${path}`, async (req, res) => {
+    const filter = Object.fromEntries(Object.entries(req.query).filter(([, v]) => v !== '' && v !== undefined));
+    res.json(await Model.find(filter).populate(populate).sort(sort));
+  });
+  r.post(`/${path}`, async (req, res) => {
+    try { res.status(201).json(await Model.create(req.body)); } catch (e) { res.status(400).json({ message: e.message }); }
+  });
+  r.put(`/${path}/:id`, async (req, res) => {
+    try { res.json(await Model.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true })); } catch (e) { res.status(400).json({ message: e.message }); }
+  });
+  r.delete(`/${path}/:id`, async (req, res) => { await Model.findByIdAndDelete(req.params.id); res.json({ message: 'Deleted.' }); });
+};
+crud('subjects', Subject, { sort: 'program semester code' });
+crud('timetable', Timetable, { sort: 'program semester day startTime' });
+crud('notices', Notice);
+crud('attendance', Attendance, { populate: [{ path: 'student', select: 'email' }, { path: 'subject', select: 'name code' }] });
+crud('results', Result, { populate: [{ path: 'student', select: 'email' }, { path: 'subject', select: 'name code' }] });
+crud('fees', Fee, { populate: { path: 'student', select: 'email' } });
+
+export default r;

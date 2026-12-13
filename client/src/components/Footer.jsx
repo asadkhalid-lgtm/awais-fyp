@@ -1,0 +1,42 @@
+import { Link } from 'react-router-dom';
+
+export default function Footer() {
+  return (
+    
+      <footer className="bg-[#800000] text-gray-200 py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+          {/* Logo and Description */}
+          <div className="col-span-1 md:col-span-2">
+            <h3 className="text-2xl font-bold text-white mb-4">EduConnect</h3>
+            <p className="text-sm">
+              Empowering the next generation through quality education and innovative learning experiences.
+            </p>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="text-lg font-semibold text-white mb-4">Quick Links</h4>
+            <ul className="space-y-2 text-sm">
+              <li><a href="/about" className="hover:text-white transition duration-300">About Us</a></li>
+              <li><a href="/degree-programs" className="hover:text-white transition duration-300">Programs</a></li>
+              <li><a href="/register" className="hover:text-white transition duration-300">Admissions</a></li>
+              <li><a href="/contact" className="hover:text-white transition duration-300">Contact</a></li>
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h4 className="text-lg font-semibold text-white mb-4">Contact Us</h4>
+            <ul className="space-y-2 text-sm">
+              <li>Email: arfanraheem321@gmail.com</li>
+              <li>Phone: +92 309 7742010</li>
+              <li>Address: Canal Road Lahore Punjab Pakistan</li>
+            </ul>
+          </div>
+        </div>
+        <div className="text-center text-gray-300 text-xs mt-8 border-t border-red-800 pt-6">
+          <p>&copy; 2025 EduConnect. All rights reserved.</p>
+        </div>
+      </footer> 
+  );
+}
