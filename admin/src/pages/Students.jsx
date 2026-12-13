@@ -36,7 +36,7 @@ export default function Students() {
       {msg && <p className="bg-[#E8F5EE] text-[#17603B] px-4 py-2 rounded mb-3">{msg}</p>}
       {error && <p className="bg-red-100 text-red-700 px-4 py-2 rounded mb-3">{error}</p>}
       <div className="overflow-x-auto bg-white rounded-lg shadow">
-        <table className="min-w-full text-sm">
+        <table className="min-w-[900px] w-full text-sm">
           <thead className="bg-[#4A1A4D] text-white"><tr>{['Student', 'Program', 'Marks (M / I / H)', 'Status', 'Semester', 'Actions'].map((h) => <th key={h} className="py-3 px-4 text-left">{h}</th>)}</tr></thead>
           <tbody>
             {list.length === 0 && <tr><td colSpan="6" className="py-6 text-center text-gray-500">No students found.</td></tr>}

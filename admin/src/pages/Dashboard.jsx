@@ -27,7 +27,7 @@ export default function Dashboard() {
         <Panel title="Approved Students by Semester"><VBar data={[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ label: `Sem ${n}`, value: s.bySemester[n] || 0 }))} /></Panel>
         <Panel title="Subjects per Program (top 10)"><HBar data={toList(s.subjectsByProgram).slice(0, 10)} /></Panel>
         <Panel title="Fee Collection (PKR)"><Donut format={(n) => n.toLocaleString()} center={s.fees.paid + s.fees.unpaid ? `${Math.round((s.fees.paid / (s.fees.paid + s.fees.unpaid)) * 100)}%` : '0%'}
-          data={[{ label: `Paid (${s.fees.paidCount})`, value: s.fees.paid, color: COLORS.purple }, { label: `Unpaid (${s.fees.unpaidCount})`, value: s.fees.unpaid, color: COLORS.green }]} /></Panel>
+          data={[{ label: `Paid (${s.fees.paidCount})`, value: s.fees.paid, color: COLORS.green }, { label: `Unpaid (${s.fees.unpaidCount})`, value: s.fees.unpaid, color: COLORS.gold }]} /></Panel>
         <Panel title={`Result Grades (avg ${s.results.avg}/100 · pass rate ${s.results.passRate}%)`}>
           <VBar data={Object.keys(g).map((k) => ({ label: k, value: g[k], color: gradeColors[k] }))} /></Panel>
         <Panel title="Attendance"><HBar max={100} unit="%" data={[{ label: 'Overall attendance', value: s.attendance.avg, color: s.attendance.avg < 75 ? COLORS.red : COLORS.purple }, { label: 'Required minimum', value: 75, color: COLORS.gold }]} /></Panel>

@@ -36,7 +36,7 @@ const App = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 flex items-center justify-center ">
+    <div className="py-6 sm:py-0 sm:min-h-screen bg-gray-100 dark:bg-gray-900 flex items-center justify-center ">
       <div className="w-full">
        
         <Carousel images={images} autoPlay={true} autoPlayInterval={3000} />

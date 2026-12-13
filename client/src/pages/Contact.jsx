@@ -89,13 +89,13 @@ const ContactUs = () => {
                   </div>
                   <div className="flex items-center">
                     <icons.Mail className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />
-                    <p className="ml-3">arfanraheem321@gmail.com</p>
+                    <p className="ml-3">awais@gmail.com</p>
                   </div>
                 </div>
               </div>
               <div className="bg-white rounded-lg shadow-lg overflow-hidden">
                  <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.617325552976!2d-73.98785368459395!3d40.74844097932805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1616161616161!5m2!1sen!2sus" 
+                    src="google.com/maps/place/National+College+of+Business+Administration+%26+Economics+(NCBA%26E)+Alhamra+University+Main+Campus/data=!4m2!3m1!1s0x0:0x225ffefa1e47f17?sa=X&ved=1t:2428&ictx=111" 
                     width="100%" 
                     height="250" 
                     style={{ border: 0 }} 

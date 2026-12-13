@@ -49,7 +49,7 @@ const Degree = () => {
                     `}
                   >
                     <span className="font-medium text-lg">{program.name}</span>
-                    <span className={`text-sm mt-1 ${selectedProgram && selectedProgram.id === program.id ? 'text-[#9A6A1F]' : 'text-gray-500'}`}>
+                    <span className={`text-sm mt-1 ${selectedProgram && selectedProgram.id === program.id ? 'text-[#F3DDB5]' : 'text-gray-500'}`}>
                       {program.description.substring(0, 70)}...
                     </span>
                   </button>

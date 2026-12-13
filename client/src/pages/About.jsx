@@ -25,8 +25,8 @@ const AboutUs = () => {
       {/* --- Hero Section --- */}
       <header className="relative bg-cover bg-center h-[50vh] text-white bg-[#2E0F33]" >
         <div className="absolute inset-0 bg-[#2E0F33]/65 flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">About Our University</h1>
+          <div className="text-center px-4">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight">About Our University</h1>
             <p className="mt-4 text-lg md:text-xl max-w-3xl">Fostering knowledge, innovation, and leadership for a better world.</p>
           </div>
         </div>

@@ -18,7 +18,7 @@ export const StatGrid = ({ items }) => (
   </div>
 );
 export const Panel = ({ title, children, className = '' }) => (
-  <div className={`bg-white rounded-xl shadow p-5 ${className}`}>
+  <div className={`bg-white rounded-xl shadow p-4 sm:p-5 min-w-0 ${className}`}>
     <h3 className="font-bold text-[#6F2870] mb-4">{title}</h3>{children}
   </div>
 );

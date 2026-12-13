@@ -17,12 +17,12 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center"> {/* Added items-center */}
           {/* Logo / Brand */}
-          <div className="flex-shrink-0 flex items-center">
+          <div className="min-w-0 flex-1 sm:flex-none flex items-center">
             {/* Replaced Link with a tag */}
-            <Link to="/" className="flex items-center gap-3 text-1xl font-bold text-white hover:text-[#D4A66A] transition duration-300">
+            <Link to="/" className="flex items-center gap-2 sm:gap-3 text-xs sm:text-base font-bold leading-tight text-white hover:text-[#D4A66A] transition duration-300">
             <img               src="/logo.png"
               alt="NCBA&E Logo"
-              className="h-11 w-auto"
+              className="h-10 sm:h-11 w-auto shrink-0"
             />
             <span>National College Of Business Administration and Economics</span>
           </Link>
@@ -82,7 +82,7 @@ const Navbar = () => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex items-center sm:hidden">
+          <div className="flex items-center sm:hidden ml-2 shrink-0">
             <button
               onClick={toggleMobileMenu}
               className="p-2 inline-flex items-center justify-center rounded-md text-gray-400 hover:text-white hover:bg-[#4A1A4D] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white transition duration-300"

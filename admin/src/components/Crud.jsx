@@ -64,7 +64,7 @@ export default function Crud({ title, endpoint, fields, columns, filters = [], d
       {summary && <StatGrid items={summary(rows)} />}
 
       <div className="overflow-x-auto bg-white rounded-lg shadow">
-        <table className="min-w-full text-sm">
+        <table className="min-w-[640px] w-full text-sm">
           <thead className="bg-[#4A1A4D] text-white"><tr>{columns.map((c) => <th key={c.label} className="py-3 px-4 text-left">{c.label}</th>)}<th className="py-3 px-4 text-right">Actions</th></tr></thead>
           <tbody>
             {rows.length === 0 && <tr><td colSpan={columns.length + 1} className="py-6 text-center text-gray-500">Nothing here yet.</td></tr>}
