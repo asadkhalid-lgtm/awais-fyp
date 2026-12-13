@@ -23,8 +23,8 @@ const AboutUs = () => {
   return (
     <div className="bg-gray-50 font-sans text-gray-800">
       {/* --- Hero Section --- */}
-      <header className="relative bg-cover bg-center h-[50vh] text-white bg-gray-800" >
-        <div className="absolute inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center">
+      <header className="relative bg-cover bg-center h-[50vh] text-white bg-[#2E0F33]" >
+        <div className="absolute inset-0 bg-[#2E0F33]/65 flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight">About Our University</h1>
             <p className="mt-4 text-lg md:text-xl max-w-3xl">Fostering knowledge, innovation, and leadership for a better world.</p>
@@ -38,7 +38,7 @@ const AboutUs = () => {
           {/* --- Mission & Vision Section --- */}
           <section className="grid md:grid-cols-2 gap-12 mb-20">
             <div className="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-              <div className="flex items-center text-[#800000] mb-4">
+              <div className="flex items-center text-[#B07A2E] mb-4">
                 <icons.Target />
                 <h2 className="ml-3 text-2xl font-semibold">Our Mission</h2>
               </div>
@@ -47,7 +47,7 @@ const AboutUs = () => {
               </p>
             </div>
             <div className="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-              <div className="flex items-center text-[#800000] mb-4">
+              <div className="flex items-center text-[#B07A2E] mb-4">
                 <icons.Eye />
                 <h2 className="ml-3 text-2xl font-semibold">Our Vision</h2>
               </div>
@@ -60,7 +60,7 @@ const AboutUs = () => {
           {/* --- History Section --- */}
           <section className="flex flex-col lg:flex-row items-center gap-12 mb-20">
             <div className="lg:w-1/2">
-              <div className="flex items-center text-[#800000] mb-4">
+              <div className="flex items-center text-[#B07A2E] mb-4">
                 <icons.BookOpen />
                 <h2 className="ml-3 text-3xl font-bold">A Legacy of Excellence</h2>
               </div>
@@ -79,7 +79,7 @@ const AboutUs = () => {
           {/* --- Leadership Section --- */}
           <section>
             <div className="text-center mb-12">
-              <div className="flex items-center justify-center text-[#800000] mb-4">
+              <div className="flex items-center justify-center text-[#B07A2E] mb-4">
                   <icons.Users />
                   <h2 className="ml-3 text-3xl font-bold">Our Leadership</h2>
               </div>
@@ -90,7 +90,7 @@ const AboutUs = () => {
                 <div key={person.name} className="text-center bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
                   <img className="w-32 h-32 mx-auto rounded-full mb-4 object-cover" src={person.imageUrl} alt={person.name} />
                   <h3 className="text-xl font-semibold text-gray-900">{person.name}</h3>
-                  <p className="text-[#800000]">{person.title}</p>
+                  <p className="text-[#9A6A1F] font-medium">{person.title}</p>
                 </div>
               ))}
             </div>

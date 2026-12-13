@@ -27,10 +27,10 @@ export default function Register() {
     }
   };
 
-  const input = 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8E3490]';
+  const input = 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B07A2E]';
   return (
     <div className="flex items-center justify-center w-full py-10 bg-gray-50">
-      <div className="p-6 bg-white rounded-lg shadow-xl max-w-md w-full border-t-4 border-[#800000]">
+      <div className="p-6 bg-white rounded-lg shadow-xl max-w-md w-full border-t-4 border-[#D4A66A]">
         <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Register for an Account</h2>
         <form onSubmit={handleSubmit} className="space-y-5">
           <div><label className="block text-gray-700 text-sm font-medium mb-2">Email Address</label>
@@ -40,13 +40,13 @@ export default function Register() {
           <div><label className="block text-gray-700 text-sm font-medium mb-2">Confirm Password</label>
             <input type="password" className={input} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Re-enter your password" required /></div>
           {error && <p className="text-red-600 text-sm font-medium">{error}</p>}
-          {success && <p className="text-[#6F2870] text-sm font-medium">{success} <Link to="/sign-in" className="underline">Sign in</Link></p>}
+          {success && <p className="text-[#17603B] text-sm font-medium">{success} <Link to="/sign-in" className="underline">Sign in</Link></p>}
           <button type="submit" disabled={loading}
-            className="w-full px-6 py-3 bg-[#800000] text-white font-semibold rounded-xl shadow-md hover:bg-[#660000] transition disabled:opacity-50">
+            className="w-full px-6 py-3 bg-[#1F7A4D] text-white font-semibold rounded-xl shadow-md hover:bg-[#17603B] transition disabled:opacity-50">
             {loading ? 'Registering...' : 'Register'}
           </button>
         </form>
-        <div className="text-center"><Link to="/" className="mt-6 inline-block text-[#800000] hover:underline text-sm">Back to Home</Link></div>
+        <div className="text-center"><Link to="/" className="mt-6 inline-block text-[#6F2870] hover:underline text-sm">Back to Home</Link></div>
       </div>
     </div>
   );

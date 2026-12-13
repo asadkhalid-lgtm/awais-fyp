@@ -49,12 +49,12 @@ export default function Crud({ title, endpoint, fields, columns, filters = [], d
   const remove = async (r) => { if (!confirm('Delete this record?')) return; await api(`/admin/${endpoint}/${r._id}`, { method: 'DELETE' }); load(); };
   const edit = (r) => setForm({ ...r, ...Object.fromEntries(fields.filter((f) => f.type === 'date' && r[f.key]).map((f) => [f.key, String(r[f.key]).slice(0, 10)])) });
 
-  const cls = 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8E3490]';
+  const cls = 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B07A2E]';
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h1 className="text-3xl font-bold text-[#800000]">{title}</h1>
-        <button onClick={() => setForm({ ...defaults })} className="px-5 py-2 bg-[#8E3490] hover:bg-[#6F2870] text-white font-semibold rounded-lg">+ Add New</button>
+        <h1 className="text-3xl font-bold text-[#6F2870]">{title}</h1>
+        <button onClick={() => setForm({ ...defaults })} className="px-5 py-2 bg-[#1F7A4D] hover:bg-[#17603B] text-white font-semibold rounded-lg">+ Add New</button>
       </div>
       {filters.length > 0 && (
         <div className="flex flex-wrap gap-3 mb-4">{filters.map((k) => { const f = fields.find((x) => x.key === k); return (
@@ -65,14 +65,14 @@ export default function Crud({ title, endpoint, fields, columns, filters = [], d
 
       <div className="overflow-x-auto bg-white rounded-lg shadow">
         <table className="min-w-full text-sm">
-          <thead className="bg-[#800000] text-white"><tr>{columns.map((c) => <th key={c.label} className="py-3 px-4 text-left">{c.label}</th>)}<th className="py-3 px-4 text-right">Actions</th></tr></thead>
+          <thead className="bg-[#4A1A4D] text-white"><tr>{columns.map((c) => <th key={c.label} className="py-3 px-4 text-left">{c.label}</th>)}<th className="py-3 px-4 text-right">Actions</th></tr></thead>
           <tbody>
             {rows.length === 0 && <tr><td colSpan={columns.length + 1} className="py-6 text-center text-gray-500">Nothing here yet.</td></tr>}
             {rows.map((r) => (
               <tr key={r._id} className="border-b border-gray-100 hover:bg-[#F6EDF6]">
                 {columns.map((c) => <td key={c.label} className="py-3 px-4">{c.render(r)}</td>)}
                 <td className="py-3 px-4 text-right whitespace-nowrap">
-                  <button onClick={() => edit(r)} className="px-3 py-1.5 bg-[#800000] text-white rounded-lg text-xs font-semibold mr-1">Edit</button>
+                  <button onClick={() => edit(r)} className="px-3 py-1.5 bg-[#6F2870] hover:bg-[#4A1A4D] text-white rounded-lg text-xs font-semibold mr-1">Edit</button>
                   <button onClick={() => remove(r)} className="px-3 py-1.5 bg-red-700 text-white rounded-lg text-xs font-semibold">Delete</button></td>
               </tr>))}
           </tbody>
@@ -82,7 +82,7 @@ export default function Crud({ title, endpoint, fields, columns, filters = [], d
       {form && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" onClick={() => setForm(null)}>
           <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 space-y-4">
-            <h2 className="text-xl font-bold text-[#800000]">{form._id ? 'Edit' : 'Add'} {title}</h2>
+            <h2 className="text-xl font-bold text-[#6F2870]">{form._id ? 'Edit' : 'Add'} {title}</h2>
             {fields.map((f) => (
               <div key={f.key}><label className="block text-sm font-medium text-gray-700 mb-1">{f.label}</label>
                 {f.type === 'textarea' ? <textarea rows="4" className={cls} value={form[f.key] ?? ''} required={f.required !== false} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })} />
@@ -93,7 +93,7 @@ export default function Crud({ title, endpoint, fields, columns, filters = [], d
               </div>))}
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={() => setForm(null)} className="px-4 py-2 rounded-lg bg-gray-200 font-semibold">Cancel</button>
-              <button className="px-5 py-2 rounded-lg bg-[#8E3490] text-white font-semibold">Save</button></div>
+              <button className="px-5 py-2 rounded-lg bg-[#1F7A4D] hover:bg-[#17603B] text-white font-semibold">Save</button></div>
           </form>
         </div>)}
     </div>

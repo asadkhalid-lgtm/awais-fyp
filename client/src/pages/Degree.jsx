@@ -22,7 +22,7 @@ const Degree = () => {
       `}</style>
 
       <header className="text-center mb-10">
-        <h1 className="text-4xl sm:text-5xl font-bold text-[#800000] mb-2 rounded-lg p-2">
+        <h1 className="text-4xl sm:text-5xl font-bold text-[#6F2870] mb-2 rounded-lg p-2">
           Degree Programs & Scheme of Studies
         </h1>
         <p className="text-lg sm:text-xl text-gray-600">Explore our diverse range of academic programs.</p>
@@ -31,7 +31,7 @@ const Degree = () => {
       <main className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Program List Section */}
         <section className="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg h-fit">
-          <h2 className="text-2xl font-semibold text-[#800000] mb-6 border-b pb-3">Our Programs</h2>
+          <h2 className="text-2xl font-semibold text-[#6F2870] mb-6 border-b pb-3">Our Programs</h2>
           <nav>
             <ul className="space-y-4">
               {degreePrograms.map((program) => (
@@ -41,15 +41,15 @@ const Degree = () => {
                     className={`
                       w-full text-left p-4 rounded-lg transition-all duration-300 ease-in-out
                       ${selectedProgram && selectedProgram.id === program.id
-                        ? 'bg-[#800000] text-white shadow-md transform scale-105'
-                        : 'bg-gray-50 text-[#800000] hover:bg-[#F6EDF6] hover:text-[#800000]'
+                        ? 'bg-[#6F2870] text-white shadow-md transform scale-105'
+                        : 'bg-gray-50 text-[#6F2870] hover:bg-[#F6EDF6] hover:text-[#6F2870]'
                       }
-                      focus:outline-none focus:ring-2 focus:ring-[#800000] focus:ring-opacity-75
+                      focus:outline-none focus:ring-2 focus:ring-[#B07A2E] focus:ring-opacity-75
                       flex flex-col items-start
                     `}
                   >
                     <span className="font-medium text-lg">{program.name}</span>
-                    <span className={`text-sm mt-1 ${selectedProgram && selectedProgram.id === program.id ? 'text-[#800000]' : 'text-gray-500'}`}>
+                    <span className={`text-sm mt-1 ${selectedProgram && selectedProgram.id === program.id ? 'text-[#9A6A1F]' : 'text-gray-500'}`}>
                       {program.description.substring(0, 70)}...
                     </span>
                   </button>
@@ -63,14 +63,14 @@ const Degree = () => {
         <section className="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg">
           {selectedProgram ? (
             <>
-              <h2 className="text-3xl font-bold text-[#800000] mb-4 border-b pb-3">
+              <h2 className="text-3xl font-bold text-[#6F2870] mb-4 border-b pb-3">
                 Scheme of Studies: {selectedProgram.name}
               </h2>
               <p className="text-gray-700 mb-6">{selectedProgram.description}</p>
 
               <div className="overflow-x-auto">
                 <table className="min-w-full bg-white border border-gray-200 rounded-lg">
-                  <thead className="bg-[#800000] text-white">
+                  <thead className="bg-[#4A1A4D] text-white">
                     <tr>
                       <th className="py-3 px-4 text-left text-sm font-semibold rounded-tl-lg">Semester</th>
                       <th className="py-3 px-4 text-left text-sm font-semibold rounded-tr-lg">Courses</th>
@@ -79,7 +79,7 @@ const Degree = () => {
                   <tbody>
                     {selectedProgram.schemeOfStudies.map((semesterData) => (
                       <tr key={semesterData.semester} className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
-                        <td className="py-3 px-4 font-medium text-[#800000]">{semesterData.semester}</td>
+                        <td className="py-3 px-4 font-medium text-[#6F2870]">{semesterData.semester}</td>
                         <td className="py-3 px-4">
                           <ul className="list-disc list-inside space-y-1">
                             {semesterData.courses.map((course, index) => (
@@ -101,7 +101,7 @@ const Degree = () => {
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="w-16 h-16 mb-4 text-[#800000]"
+                className="w-16 h-16 mb-4 text-[#6F2870]"
               >
                 <path
                   strokeLinecap="round"

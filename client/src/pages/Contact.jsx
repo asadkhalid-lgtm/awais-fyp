@@ -28,10 +28,10 @@ const ContactUs = () => {
 
   return (
     <div className="bg-gray-50 font-sans text-gray-800">
-      <header className="bg-gray-800 text-white py-12">
+      <header className="bg-[linear-gradient(to_bottom,#2E0F33,#6F2870)] text-white py-12 border-b-4 border-[#D4A66A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold">Contact Us</h1>
-          <p className="mt-2 text-lg text-[#800000]">We're here to help. Reach out to us anytime.</p>
+          <p className="mt-2 text-lg text-[#D4A66A]">We're here to help. Reach out to us anytime.</p>
         </div>
       </header>
       
@@ -46,28 +46,28 @@ const ContactUs = () => {
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="first-name" className="block text-sm font-medium text-gray-700">First Name</label>
-                    <input type="text" name="first-name" id="first-name" required className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#800000] focus:border-[#800000]" />
+                    <input type="text" name="first-name" id="first-name" required className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#B07A2E] focus:border-[#B07A2E]" />
                   </div>
                   <div>
                     <label htmlFor="last-name" className="block text-sm font-medium text-gray-700">Last Name</label>
-                    <input type="text" name="last-name" id="last-name" required className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#800000] focus:border-[#800000]" />
+                    <input type="text" name="last-name" id="last-name" required className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#B07A2E] focus:border-[#B07A2E]" />
                   </div>
                 </div>
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
-                  <input type="email" name="email" id="email" required className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#800000] focus:border-[#800000]" />
+                  <input type="email" name="email" id="email" required className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#B07A2E] focus:border-[#B07A2E]" />
                 </div>
                 <div>
                   <label htmlFor="message" className="block text-sm font-medium text-gray-700">Message</label>
-                  <textarea id="message" name="message" rows="4" required className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#800000] focus:border-[#800000]"></textarea>
+                  <textarea id="message" name="message" rows="4" required className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-[#B07A2E] focus:border-[#B07A2E]"></textarea>
                 </div>
                 <div>
-                  <button type="submit" disabled={formStatus === 'sending'} className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-800 hover:bg-[#800000] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#800000] disabled:bg-[#800000]">
+                  <button type="submit" disabled={formStatus === 'sending'} className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#1F7A4D] hover:bg-[#17603B] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#B07A2E] disabled:bg-[#2E0F33]">
                     {formStatus === 'sending' ? 'Sending...' : 'Send Message'}
                   </button>
                 </div>
                  {formStatus === 'success' && (
-                    <div className="text-center p-3 rounded-md bg-[#F1E0F2] text-[#6F2870]">
+                    <div className="text-center p-3 rounded-md bg-[#E8F5EE] text-[#17603B]">
                         Message sent successfully! We'll get back to you soon.
                     </div>
                 )}
@@ -80,15 +80,15 @@ const ContactUs = () => {
                 <h3 className="text-xl font-bold mb-4">Contact Information</h3>
                 <div className="space-y-4 text-gray-600">
                   <div className="flex items-start">
-                    <icons.MapPin className="flex-shrink-0 h-6 w-6 text-[#800000] mt-1" />
+                    <icons.MapPin className="flex-shrink-0 h-6 w-6 text-[#1F7A4D] mt-1" />
                     <p className="ml-3">canal road ,<br/>lahore punjab pakistan</p>
                   </div>
                   <div className="flex items-center">
-                    <icons.Phone className="flex-shrink-0 h-6 w-6 text-[#800000]" />
+                    <icons.Phone className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />
                     <p className="ml-3">923097742010</p>
                   </div>
                   <div className="flex items-center">
-                    <icons.Mail className="flex-shrink-0 h-6 w-6 text-[#800000]" />
+                    <icons.Mail className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />
                     <p className="ml-3">arfanraheem321@gmail.com</p>
                   </div>
                 </div>

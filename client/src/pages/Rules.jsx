@@ -4,7 +4,7 @@ const RulesRegulationsPage = () => {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4 font-sans">
       <div className="bg-white p-8 rounded-lg shadow-xl max-w-4xl w-full text-left">
-        <h1 className="text-4xl font-bold text-[#800000] mb-6 text-center">Rules and Regulations</h1>
+        <h1 className="text-4xl font-bold text-[#6F2870] mb-6 text-center">Rules and Regulations</h1>
         <p className="text-gray-700 mb-4">
           Welcome to our institution! To ensure a conducive and harmonious environment for all students,
           faculty, and staff, we have established the following rules and regulations. Adherence to these
@@ -66,7 +66,7 @@ const RulesRegulationsPage = () => {
         </p>
 
         <div className="mt-8 text-center">
-          <Link to="/" className="px-6 py-3 bg-[#800000] text-white font-semibold rounded-xl shadow-md hover:bg-[#F6EDF6] transition duration-300 ease-in-out">
+          <Link to="/" className="px-6 py-3 bg-[#1F7A4D] text-white font-semibold rounded-xl shadow-md hover:bg-[#17603B] transition duration-300 ease-in-out">
             Back to Home
           </Link>
         </div>

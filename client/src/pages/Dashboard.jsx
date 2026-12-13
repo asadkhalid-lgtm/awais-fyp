@@ -9,7 +9,7 @@ const TABS = [
   ['results', 'Results'], ['fees', 'Fee Challan'], ['notices', 'Notices'], ['profile', 'My Profile'],
 ];
 import { programNames as PROGRAMS } from '../data/degreePrograms.js';
-const inputCls = 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8E3490]';
+const inputCls = 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B07A2E]';
 
 /* ---------- Registration form (status: incomplete) ---------- */
 function RegistrationForm({ email, onSubmitted }) {
@@ -52,7 +52,7 @@ function RegistrationForm({ email, onSubmitted }) {
           {PROGRAMS.map((p) => <option key={p}>{p}</option>)}
         </select></div>
       {error && <p className="text-red-600 text-sm font-medium">{error}</p>}
-      <button disabled={loading} className="w-full px-6 py-3 bg-[#800000] text-white font-semibold rounded-xl hover:bg-[#660000] transition disabled:opacity-50">
+      <button disabled={loading} className="w-full px-6 py-3 bg-[#1F7A4D] text-white font-semibold rounded-xl hover:bg-[#17603B] transition disabled:opacity-50">
         {loading ? 'Submitting...' : 'Submit Registration Details'}
       </button>
     </form>
@@ -62,7 +62,7 @@ function RegistrationForm({ email, onSubmitted }) {
 /* ---------- Small helpers ---------- */
 const Table = ({ head, children }) => (
   <div className="overflow-x-auto"><table className="min-w-full bg-white border border-gray-200 rounded-lg">
-    <thead><tr className="bg-[#800000] text-white text-sm">{head.map((h) => <th key={h} className="py-3 px-4 text-left font-semibold">{h}</th>)}</tr></thead>
+    <thead><tr className="bg-[#4A1A4D] text-white text-sm">{head.map((h) => <th key={h} className="py-3 px-4 text-left font-semibold">{h}</th>)}</tr></thead>
     <tbody className="text-gray-700 text-sm">{children}</tbody>
   </table></div>
 );
@@ -80,7 +80,7 @@ const sumAtt = (rows) => { const a = rows.reduce((s, x) => s + x.attended, 0), t
 const feeSum = (rows) => { const paid = rows.filter((f) => f.status === 'paid').reduce((s, f) => s + f.amount, 0); const all = rows.reduce((s, f) => s + f.amount, 0); return { paid, due: all - paid, all }; };
 const attBars = (rows) => rows.map((a) => ({ label: a.subject?.name || '—', value: attPct(a), color: attPct(a) < 75 ? COLORS.red : COLORS.purple }));
 const markBars = (rows) => rows.map((r) => ({ label: r.subject?.name || '—', value: total(r), color: total(r) < 50 ? COLORS.red : COLORS.purple }));
-const feeDonut = (f) => [{ label: 'Paid', value: f.paid, color: COLORS.purple }, { label: 'Due', value: f.due, color: COLORS.maroon }];
+const feeDonut = (f) => [{ label: 'Paid', value: f.paid, color: COLORS.purple }, { label: 'Due', value: f.due, color: COLORS.gold }];
 
 /* ---------- Tabs ---------- */
 function Overview({ d }) {
@@ -94,7 +94,7 @@ function Overview({ d }) {
         ['Classes / Week', d.timetable.length, `${d.timetable.reduce((s, r) => s + hrs(r), 0)} hours`, COLORS.purple],
         ['Attendance', d.attendance.length ? `${att.pct}%` : '—', d.attendance.length ? `${att.a} of ${att.t} classes` : 'not recorded yet', att.pct && att.pct < 75 ? COLORS.red : COLORS.dark],
         ['Average Marks', res.length ? `${avg} / 100` : '—', res.length ? `Grade ${grade(avg)}` : 'no results yet', COLORS.gold],
-        ['Fee Due', pkr(fee.due), `${pkr(fee.paid)} paid`, fee.due ? COLORS.maroon : COLORS.purple],
+        ['Fee Due', pkr(fee.due), `${pkr(fee.paid)} paid`, fee.due ? COLORS.gold : COLORS.green],
         ['Notices', d.notices.length, 'for your semester', COLORS.dark],
       ]} />
       <div className="grid lg:grid-cols-2 gap-4">
@@ -116,7 +116,7 @@ function Timetable({ rows }) {
       <Table head={['Day', 'Subject', 'Timing', 'Room', 'Teacher']}>
         {rows.map((r) => (
           <tr key={r._id} className="hover:bg-[#F6EDF6]">
-            <Td className="font-semibold text-[#800000]">{r.day}</Td><Td className="font-medium">{r.subject}</Td>
+            <Td className="font-semibold text-[#6F2870]">{r.day}</Td><Td className="font-medium">{r.subject}</Td>
             <Td className="whitespace-nowrap">{fmt(r.startTime)} – {fmt(r.endTime)}</Td><Td>{r.room || '—'}</Td><Td>{r.teacher || '—'}</Td>
           </tr>))}
       </Table>
@@ -139,12 +139,12 @@ function Attendance({ rows }) {
   const s = sumAtt(rows), low = rows.filter((a) => attPct(a) < 75).length, best = [...rows].sort((a, b) => attPct(b) - attPct(a))[0];
   return (
     <>
-      <StatGrid items={[['Overall Attendance', `${s.pct}%`, `${s.a} of ${s.t} classes`, s.pct < 75 ? COLORS.red : COLORS.purple], ['Subjects Below 75%', low, low ? 'short attendance' : 'all good', low ? COLORS.red : COLORS.dark], ['Best Subject', best.subject?.name, `${attPct(best)}%`, COLORS.gold], ['Classes Missed', s.t - s.a, null, COLORS.maroon]]} />
+      <StatGrid items={[['Overall Attendance', `${s.pct}%`, `${s.a} of ${s.t} classes`, s.pct < 75 ? COLORS.red : COLORS.purple], ['Subjects Below 75%', low, low ? 'short attendance' : 'all good', low ? COLORS.red : COLORS.dark], ['Best Subject', best.subject?.name, `${attPct(best)}%`, COLORS.gold], ['Classes Missed', s.t - s.a, null, COLORS.green]]} />
       <Panel title="Attendance by Subject" className="mb-6"><HBar max={100} unit="%" data={attBars(rows)} /></Panel>
       <Table head={['Subject', 'Total Classes', 'Attended', 'Percentage']}>{rows.map((a) => {
         const pct = attPct(a);
         return <tr key={a._id}><Td className="font-medium">{a.subject?.name}</Td><Td>{a.totalClasses}</Td><Td>{a.attended}</Td>
-          <Td><span className={`font-semibold ${pct < 75 ? 'text-red-600' : 'text-[#6F2870]'}`}>{pct}%</span>{pct < 75 && <span className="text-xs text-red-500 ml-2">short</span>}</Td></tr>;
+          <Td><span className={`font-semibold ${pct < 75 ? 'text-red-600' : 'text-[#1F7A4D]'}`}>{pct}%</span>{pct < 75 && <span className="text-xs text-red-500 ml-2">short</span>}</Td></tr>;
       })}</Table>
     </>
   );
@@ -159,7 +159,7 @@ function Results({ rows }) {
       <Panel title="Marks by Subject (out of 100)" className="mb-6"><VBar max={100} data={markBars(rows)} /></Panel>
       <Table head={['Subject', 'Midterm', 'Sessional', 'Final', 'Total', 'Grade']}>{rows.map((r) => (
         <tr key={r._id}><Td className="font-medium">{r.subject?.name}</Td><Td>{r.midterm}</Td><Td>{r.sessional}</Td><Td>{r.final}</Td>
-          <Td className="font-semibold">{total(r)}</Td><Td><span className={grade(total(r)) === 'F' ? 'text-red-600 font-semibold' : 'font-semibold text-[#6F2870]'}>{grade(total(r))}</span></Td></tr>))}</Table>
+          <Td className="font-semibold">{total(r)}</Td><Td><span className={grade(total(r)) === 'F' ? 'text-red-600 font-semibold' : 'font-semibold text-[#1F7A4D]'}>{grade(total(r))}</span></Td></tr>))}</Table>
     </>
   );
 }
@@ -168,11 +168,11 @@ function Fees({ rows }) {
   const f = feeSum(rows);
   return (
     <>
-      <StatGrid items={[['Total Billed', pkr(f.all)], ['Paid', pkr(f.paid), `${rows.filter((x) => x.status === 'paid').length} challan(s)`, COLORS.purple], ['Due', pkr(f.due), `${rows.filter((x) => x.status !== 'paid').length} challan(s)`, f.due ? COLORS.maroon : COLORS.purple], ['Paid So Far', `${f.all ? Math.round((f.paid / f.all) * 100) : 0}%`, null, COLORS.gold]]} />
+      <StatGrid items={[['Total Billed', pkr(f.all)], ['Paid', pkr(f.paid), `${rows.filter((x) => x.status === 'paid').length} challan(s)`, COLORS.purple], ['Due', pkr(f.due), `${rows.filter((x) => x.status !== 'paid').length} challan(s)`, f.due ? COLORS.green : COLORS.purple], ['Paid So Far', `${f.all ? Math.round((f.paid / f.all) * 100) : 0}%`, null, COLORS.gold]]} />
       <Panel title="Fee Status" className="mb-6"><Donut format={(n) => n.toLocaleString()} center={`${f.all ? Math.round((f.paid / f.all) * 100) : 0}%`} data={feeDonut(f)} /></Panel>
       <Table head={['Description', 'Amount (PKR)', 'Due Date', 'Status']}>{rows.map((x) => (
         <tr key={x._id}><Td className="font-medium">{x.title}</Td><Td>{x.amount.toLocaleString()}</Td><Td>{x.dueDate ? new Date(x.dueDate).toLocaleDateString() : '—'}</Td>
-          <Td><span className={`px-2 py-1 rounded-full text-xs font-semibold ${x.status === 'paid' ? 'bg-[#F1E0F2] text-[#6F2870]' : 'bg-red-100 text-red-700'}`}>{x.status}</span></Td></tr>))}</Table>
+          <Td><span className={`px-2 py-1 rounded-full text-xs font-semibold ${x.status === 'paid' ? 'bg-[#E8F5EE] text-[#17603B]' : 'bg-red-100 text-red-700'}`}>{x.status}</span></Td></tr>))}</Table>
     </>
   );
 }
@@ -183,7 +183,7 @@ function Notices({ rows }) {
     <>
       <StatGrid items={[['Total Notices', rows.length], ['This Month', month, null, COLORS.purple], ['Latest', new Date(rows[0].createdAt).toLocaleDateString(), null, COLORS.gold]]} />
       <div className="space-y-4">{rows.map((n) => (
-        <div key={n._id} className="border-l-4 border-[#800000] bg-gray-50 p-4 rounded">
+        <div key={n._id} className="border-l-4 border-[#D4A66A] bg-gray-50 p-4 rounded">
           <div className="flex justify-between gap-2"><h3 className="font-semibold text-gray-800">{n.title}</h3><span className="text-xs text-gray-500">{new Date(n.createdAt).toLocaleDateString()}</span></div>
           <p className="text-gray-700 text-sm mt-1 whitespace-pre-line">{n.body}</p></div>))}</div>
     </>
@@ -229,20 +229,20 @@ export default function Dashboard() {
   if (status === 'error') return (
     <div className="min-h-screen flex items-center justify-center"><div className="bg-white p-8 rounded-lg shadow-xl text-center">
       <h2 className="text-2xl font-bold text-red-600 mb-4">Error Loading Dashboard</h2><p className="mb-6">{error}</p>
-      <button onClick={logout} className="px-4 py-2 bg-[#800000] text-white rounded-md">Sign Out</button></div></div>
+      <button onClick={logout} className="px-4 py-2 bg-[#1F7A4D] hover:bg-[#17603B] text-white rounded-md">Sign Out</button></div></div>
   );
 
   const detail = me?.studentDetails;
   return (
     <div className="min-h-screen bg-gray-100">
-      <header className="bg-[#800000] text-white shadow-md">
+      <header className="bg-[#2E0F33] text-white shadow-md">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 font-bold hover:text-[#D4A66A] transition">
             <img src="/logo.png" alt="" className="h-10 w-auto" /><span className="hidden sm:inline">NCBA&E Student Portal</span>
           </Link>
           <div className="flex items-center gap-4 text-sm">
             <span className="hidden md:inline opacity-90">{loggedInUser?.email}</span>
-            <button onClick={logout} className="px-4 py-2 rounded-lg bg-white/10 hover:bg-[#D4A66A] hover:text-[#800000] font-semibold transition">Sign Out</button>
+            <button onClick={logout} className="px-4 py-2 rounded-lg bg-white/10 hover:bg-[#D4A66A] hover:text-[#2E0F33] font-semibold transition">Sign Out</button>
           </div>
         </div>
       </header>
@@ -254,13 +254,13 @@ export default function Dashboard() {
             {status === 'pending' && (
               <div className="text-center"><h2 className="text-2xl font-bold text-[#B07A2E] mb-4">Registration Awaiting Approval</h2>
                 <p className="text-gray-700">Thank you for submitting your details! Your registration is under review. Your timetable and subjects will appear here once the admin approves you.</p>
-                <button onClick={loadMe} className="mt-6 px-6 py-3 bg-[#800000] text-white rounded-xl font-semibold hover:bg-[#660000]">Check Status</button></div>
+                <button onClick={loadMe} className="mt-6 px-6 py-3 bg-[#1F7A4D] text-white rounded-xl font-semibold hover:bg-[#17603B]">Check Status</button></div>
             )}
           </div>
         </main>
       ) : (
         <>
-          <section className="bg-[linear-gradient(to_bottom,#4A1A4D,#8E3490)] text-white">
+          <section className="bg-[linear-gradient(to_bottom,#2E0F33,#6F2870)] text-white">
             <div className="max-w-7xl mx-auto px-4 py-8">
               <h1 className="text-3xl font-extrabold">Welcome, {detail?.fullName}</h1>
               <p className="opacity-90 mt-1">{detail?.programSelection} · Semester {me.user.semester}</p>
@@ -270,11 +270,11 @@ export default function Dashboard() {
             <nav className="md:w-56 shrink-0 bg-white rounded-lg shadow p-2 flex md:flex-col overflow-x-auto gap-1">
               {TABS.map(([k, label]) => (
                 <button key={k} onClick={() => setTab(k)}
-                  className={`text-left whitespace-nowrap px-4 py-3 rounded-md font-medium transition ${tab === k ? 'bg-[#800000] text-white' : 'text-gray-700 hover:bg-gray-100 hover:text-[#800000]'}`}>{label}</button>
+                  className={`text-left whitespace-nowrap px-4 py-3 rounded-md font-medium transition ${tab === k ? 'bg-[#6F2870] text-white' : 'text-gray-700 hover:bg-[#F6EDF6] hover:text-[#6F2870]'}`}>{label}</button>
               ))}
             </nav>
             <main className="flex-1 bg-white rounded-lg shadow p-6 min-w-0">
-              <h2 className="text-2xl font-bold text-[#800000] mb-4">{TABS.find(([k]) => k === tab)[1]}</h2>
+              <h2 className="text-2xl font-bold text-[#6F2870] mb-4">{TABS.find(([k]) => k === tab)[1]}</h2>
               {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
               {tab === 'profile' ? <Profile d={detail} email={me.user.email} semester={me.user.semester} />
                 : (tab === 'overview' ? !KEYS.every((k) => data[k]) : !data[tab]) ? <Empty>Loading...</Empty>

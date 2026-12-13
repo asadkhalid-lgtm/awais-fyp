@@ -1,8 +1,8 @@
 // Lightweight, dependency-free charts (SVG / CSS) in the NCBA logo palette.
-export const COLORS = { maroon: '#800000', purple: '#8E3490', gold: '#D4A66A', dark: '#4A1A4D', lilac: '#C79CC9', red: '#C0392B', gray: '#E5E7EB' };
-export const PALETTE = [COLORS.maroon, COLORS.purple, COLORS.gold, COLORS.dark, COLORS.lilac, '#B07A2E', '#A85888', '#5E2161'];
+export const COLORS = { green: '#1F7A4D', purple: '#6F2870', gold: '#D4A66A', dark: '#4A1A4D', lilac: '#C79CC9', red: '#C0392B', gray: '#E5E7EB' };
+export const PALETTE = [COLORS.purple, COLORS.gold, COLORS.green, COLORS.dark, '#B07A2E', '#2E9461', COLORS.lilac, '#4A1A4D'];
 
-export function StatCard({ label, value, sub, color = COLORS.maroon }) {
+export function StatCard({ label, value, sub, color = COLORS.green }) {
   return (
     <div className="bg-white rounded-xl shadow p-4 border-l-4" style={{ borderColor: color }}>
       <div className="text-xs uppercase tracking-wide text-gray-500">{label}</div>
@@ -19,7 +19,7 @@ export const StatGrid = ({ items }) => (
 );
 export const Panel = ({ title, children, className = '' }) => (
   <div className={`bg-white rounded-xl shadow p-5 ${className}`}>
-    <h3 className="font-bold text-[#800000] mb-4">{title}</h3>{children}
+    <h3 className="font-bold text-[#6F2870] mb-4">{title}</h3>{children}
   </div>
 );
 export const Empty = () => <p className="text-gray-400 text-sm py-6 text-center">No data yet</p>;

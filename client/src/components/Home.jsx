@@ -15,7 +15,7 @@ const Home = () => {
       {/* Header Section */}
     
       {/* Hero Section */}
-      <section className="bg-[linear-gradient(to_bottom,#4A1A4D,#8E3490)] text-white py-10 sm:py-12 lg:py-16 relative overflow-hidden">
+      <section className="bg-[linear-gradient(to_bottom,#2E0F33,#6F2870)] text-white py-10 sm:py-12 lg:py-16 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           {/* Simple SVG pattern for background */}
           <svg className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -44,13 +44,13 @@ const Home = () => {
           <div className="flex justify-center space-x-4 animate-fade-in-up delay-400">
             <Link
               href="/degree-programs"
-              className="bg-white text-[#800000] hover:bg-[#F6EDF6] px-8 py-3 rounded-full text-lg font-semibold shadow-lg transition duration-300 transform hover:scale-105"
+              className="bg-[#D4A66A] text-[#2E0F33] hover:bg-[#E6C28F] px-8 py-3 rounded-full text-lg font-semibold shadow-lg transition duration-300 transform hover:scale-105"
             >
               Explore Programs
             </Link>
             <Link
               href="register"
-              className="border-2 border-white text-white hover:bg-white hover:text-[#800000] px-8 py-3 rounded-full text-lg font-semibold shadow-lg transition duration-300 transform hover:scale-105"
+              className="border-2 border-white text-white hover:bg-[#D4A66A] hover:text-[#2E0F33] hover:border-[#D4A66A] px-8 py-3 rounded-full text-lg font-semibold shadow-lg transition duration-300 transform hover:scale-105"
             >
               Apply Now
             </Link>
@@ -61,38 +61,38 @@ const Home = () => {
       {/* Features Section */}
       <section className="py-16 sm:py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#800000] mb-12">Why Choose Us?</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#6F2870] mb-12">Why Choose Us?</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Feature 1 */}
             <div className="bg-gray-100 p-8 rounded-xl shadow-md text-center hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
               <div className="flex justify-center mb-4">
-                <svg className="w-12 h-12 text-[#800000]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg className="w-12 h-12 text-[#1F7A4D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-[#800000]">Expert Faculty</h3>
+              <h3 className="text-xl font-semibold mb-3 text-[#6F2870]">Expert Faculty</h3>
               <p className="text-gray-700">Learn from leading experts and researchers in their respective fields.</p>
             </div>
             {/* Feature 2 */}
             <div className="bg-gray-100 p-8 rounded-xl shadow-md text-center hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
               <div className="flex justify-center mb-4">
-                <svg className="w-12 h-12 text-[#800000]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg className="w-12 h-12 text-[#1F7A4D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"></path>
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-[#800000]">State-of-the-Art Facilities</h3>
+              <h3 className="text-xl font-semibold mb-3 text-[#6F2870]">State-of-the-Art Facilities</h3>
               <p className="text-gray-700">Access modern labs, libraries, and learning spaces.</p>
             </div>
             {/* Feature 3 */}
             <div className="bg-gray-100 p-8 rounded-xl shadow-md text-center hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
               <div className="flex justify-center mb-4">
-                <svg className="w-12 h-12 text-[#800000]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg className="w-12 h-12 text-[#1F7A4D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h-10a2 2 0 01-2-2V7a2 2 0 012-2h10a2 2 0 012 2v11a2 2 0 01-2 2z"></path>
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 14v4m-2-2h4"></path>
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-[#800000]">Career Opportunities</h3>
+              <h3 className="text-xl font-semibold mb-3 text-[#6F2870]">Career Opportunities</h3>
               <p className="text-gray-700">Prepare for successful careers with our strong industry connections.</p>
             </div>
           </div>
@@ -100,7 +100,7 @@ const Home = () => {
       </section>
 
       {/* Call to Action Section */}
-      <section className="bg-[linear-gradient(to_bottom,#4A1A4D,#8E3490)] text-white py-16 sm:py-20 lg:py-24">
+      <section className="bg-[linear-gradient(to_bottom,#2E0F33,#6F2870)] text-white py-16 sm:py-20 lg:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-6">Ready to Begin Your Journey?</h2>
           <p className="text-lg sm:text-xl opacity-90 mb-8">
@@ -108,7 +108,7 @@ const Home = () => {
           </p>
           <a
             href="#"
-            className="bg-white text-[#800000] hover:bg-[#F6EDF6] px-10 py-4 rounded-full text-xl font-semibold shadow-lg transition duration-300 transform hover:scale-105"
+            className="bg-[#D4A66A] text-[#2E0F33] hover:bg-[#E6C28F] px-10 py-4 rounded-full text-xl font-semibold shadow-lg transition duration-300 transform hover:scale-105"
           >
             Get Started Today
           </a>
