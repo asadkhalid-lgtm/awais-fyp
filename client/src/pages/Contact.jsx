@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 // In a real Next.js app, you would install these with: npm install lucide-react
 // For this example, we'll use placeholder SVGs.
+// PASTE the `src` link from Google Maps > Share > Embed a map > Copy HTML here.
+// While this is empty, a "View on Google Maps" card is shown instead of the iframe.
+const MAP_EMBED_SRC = '';
+const MAP_LINK = 'https://www.google.com/maps/place/National+College+of+Business+Administration+%26+Economics+(NCBA%26E)+Alhamra+University+Main+Campus/data=!4m2!3m1!1s0x0:0x225ffefa1e47f17';
+
 const icons = {
   Building2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>,
   BookOpen: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>,
@@ -85,24 +90,34 @@ const ContactUs = () => {
                   </div>
                   <div className="flex items-center">
                     <icons.Phone className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />
-                    <p className="ml-3">923176713259</p>
+                    <p className="ml-3">923097742010</p>
                   </div>
                   <div className="flex items-center">
                     <icons.Mail className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />
-                    <p className="ml-3">awais@gmail.com</p>
+                    <p className="ml-3">arfanraheem321@gmail.com</p>
                   </div>
                 </div>
               </div>
               <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-                 <iframe 
-                    src="https://google.com/maps/place/National+College+of+Business+Administration+%26+Economics+(NCBA%26E)+Alhamra+University+Main+Campus/data=!4m2!3m1!1s0x0:0x225ffefa1e47f17?sa=X&ved=1t:2428&ictx=111" 
-                    width="100%" 
-                    height="250" 
-                    style={{ border: 0 }} 
-                    allowFullScreen="" 
+                 {MAP_EMBED_SRC ? (
+                 <iframe
+                    src={MAP_EMBED_SRC}
+                    width="100%"
+                    height="250"
+                    style={{ border: 0 }}
+                    allowFullScreen=""
                     loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
                     title="University Location Map"
                   ></iframe>
+                 ) : (
+                  <div className="h-[250px] flex flex-col items-center justify-center gap-3 bg-[#F6EDF6] text-center px-4">
+                    <icons.MapPin className="h-10 w-10 text-[#1F7A4D]" />
+                    <p className="font-semibold text-[#4A1A4D]">NCBA&amp;E Alhamra University Main Campus</p>
+                    <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className="px-5 py-2 rounded-lg bg-[#1F7A4D] hover:bg-[#17603B] text-white text-sm font-semibold transition">View on Google Maps</a>
+                  </div>
+                 )}
+                 <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className="block text-center py-3 text-sm font-semibold text-[#1F7A4D] hover:text-[#17603B] hover:underline">Open in Google Maps &rarr;</a>
               </div>
             </div>
 
