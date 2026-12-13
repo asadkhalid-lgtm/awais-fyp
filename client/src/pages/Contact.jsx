@@ -117,7 +117,6 @@ const ContactUs = () => {
                     <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className="px-5 py-2 rounded-lg bg-[#1F7A4D] hover:bg-[#17603B] text-white text-sm font-semibold transition">View on Google Maps</a>
                   </div>
                  )}
-                 <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className="block text-center py-3 text-sm font-semibold text-[#1F7A4D] hover:text-[#17603B] hover:underline">Open in Google Maps &rarr;</a>
               </div>
             </div>
 
