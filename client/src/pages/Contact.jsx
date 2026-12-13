@@ -95,7 +95,7 @@ const ContactUs = () => {
               </div>
               <div className="bg-white rounded-lg shadow-lg overflow-hidden">
                  <iframe 
-                    src="google.com/maps/place/National+College+of+Business+Administration+%26+Economics+(NCBA%26E)+Alhamra+University+Main+Campus/data=!4m2!3m1!1s0x0:0x225ffefa1e47f17?sa=X&ved=1t:2428&ictx=111" 
+                    src="https://google.com/maps/place/National+College+of+Business+Administration+%26+Economics+(NCBA%26E)+Alhamra+University+Main+Campus/data=!4m2!3m1!1s0x0:0x225ffefa1e47f17?sa=X&ved=1t:2428&ictx=111" 
                     width="100%" 
                     height="250" 
                     style={{ border: 0 }} 
