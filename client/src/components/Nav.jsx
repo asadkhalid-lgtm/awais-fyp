@@ -130,7 +130,7 @@ const Navbar = () => {
             {openMenu === 'admission' && (
               <div className="pl-8 pt-1 pb-2 space-y-1 animate-fade-in-down">
                 {/* Replaced Link with a tag */}
-                <Link to="/register" className="block px-4 py-2 text-sm text-white hover:bg-[#6F2870] hover:text-[#D4A66A] transition duration-300 rounded-md mx-1 my-0.5">Fall 2025</Link>
+                <Link to="/register" className="block px-4 py-2 text-sm text-white hover:bg-[#6F2870] hover:text-[#D4A66A] transition duration-300 rounded-md mx-1 my-0.5">Fall 2027</Link>
                 {/* Replaced Link with a tag */}
                 <Link to="/rules-and-regulations" className="block px-4 py-2 text-sm text-white hover:bg-[#6F2870] hover:text-[#D4A66A] transition duration-300 rounded-md mx-1 my-0.5">Rules & Regulations</Link>
               </div>
