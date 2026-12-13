@@ -28,8 +28,8 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold text-[#D4A66A] mb-4">Contact Us</h4>
             <ul className="space-y-2 text-sm">
-              <li>Email: arfanraheem321@gmail.com</li>
-              <li>Phone: +92 309 7742010</li>
+              <li>Email: awais@gmail.com</li>
+              <li>Phone: +92 317 6713259</li>
               <li>Address: Canal Road Lahore Punjab Pakistan</li>
             </ul>
           </div>

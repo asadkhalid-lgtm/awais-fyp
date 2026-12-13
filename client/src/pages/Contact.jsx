@@ -85,7 +85,7 @@ const ContactUs = () => {
                   </div>
                   <div className="flex items-center">
                     <icons.Phone className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />
-                    <p className="ml-3">923097742010</p>
+                    <p className="ml-3">923176713259</p>
                   </div>
                   <div className="flex items-center">
                     <icons.Mail className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />

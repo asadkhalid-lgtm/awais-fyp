@@ -15,9 +15,9 @@ const icons = {
 // Component: About Us Page
 const AboutUs = () => {
   const leadership = [
-    { name: 'Dr. Arfan ', title: 'President & Vice-Chancellor', imageUrl: '/download.png' },
-    { name: 'Dr. Shahmeer Hassan', title: 'Provost & VP Academic', imageUrl: '/download.png' },
-    { name: 'Ms. Laraib', title: 'VP Finance & Administration', imageUrl: '/download.png' },
+    { name: 'Dr. Awais ', title: 'President & Vice-Chancellor', imageUrl: '/download.png' },
+    { name: 'Dr. Labeeb', title: 'Provost & VP Academic', imageUrl: '/download.png' },
+    { name: 'Ms. Tooba', title: 'VP Finance & Administration', imageUrl: '/download.png' },
   ];
 
   return (
