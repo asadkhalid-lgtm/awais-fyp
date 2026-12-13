@@ -16,7 +16,7 @@ const icons = {
 const AboutUs = () => {
   const leadership = [
     { name: 'Dr. Awais ', title: 'President & Vice-Chancellor', imageUrl: '/download.png' },
-    { name: 'Dr. Labeeb', title: 'Provost & VP Academic', imageUrl: '/download.png' },
+    { name: 'Dr. Labeeb Ahmad', title: 'Provost & VP Academic', imageUrl: '/download.png' },
     { name: 'Ms. Tooba', title: 'VP Finance & Administration', imageUrl: '/download.png' },
   ];
 
