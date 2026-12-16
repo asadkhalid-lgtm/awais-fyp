@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 // PASTE the `src` link from Google Maps > Share > Embed a map > Copy HTML here.
 // While this is empty, a "View on Google Maps" card is shown instead of the iframe.
 const MAP_EMBED_SRC = '';
-const MAP_LINK = 'https://www.google.com/maps/place/National+College+of+Business+Administration+%26+Economics+(NCBA%26E)+Alhamra+University+Main+Campus/data=!4m2!3m1!1s0x0:0x225ffefa1e47f17';
+const MAP_LINK = 'https://www.google.com/maps/place/NCBA%26E+FLC/@31.529385,74.3346464,19z/data=!4m14!1m7!3m6!1s0x3919045f0de514f7:0x225ffefa1e47f17!2sNational+College+of+Business+Administration+%26+Economics+(NCBA%26E)+Alhamra+University+Main+Campus!8m2!3d31.5156711!4d74.3395709!16s%2Fg%2F1jglyhpkn!3m5!1s0x39190551053abab9:0x23a8cbb22a0699d7!8m2!3d31.5297494!4d74.335207!16s%2Fg%2F11lgm0xcsl?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D';
 
 const icons = {
   Building2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>,
@@ -90,7 +90,7 @@ const ContactUs = () => {
                   </div>
                   <div className="flex items-center">
                     <icons.Phone className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />
-                    <p className="ml-3">923176713259</p>
+                    <p className="ml-3">+923255553557</p>
                   </div>
                   <div className="flex items-center">
                     <icons.Mail className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />
