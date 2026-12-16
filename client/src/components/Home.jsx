@@ -43,13 +43,13 @@ const Home = () => {
           </p>
           <div className="flex justify-center space-x-4 animate-fade-in-up delay-400">
             <Link
-              href="/degree-programs"
+              to="/degree-programs"
               className="bg-[#D4A66A] text-[#2E0F33] hover:bg-[#E6C28F] px-8 py-3 rounded-full text-lg font-semibold shadow-lg transition duration-300 transform hover:scale-105"
             >
               Explore Programs
             </Link>
             <Link
-              href="register"
+              to="/register"
               className="border-2 border-white text-white hover:bg-[#D4A66A] hover:text-[#2E0F33] hover:border-[#D4A66A] px-8 py-3 rounded-full text-lg font-semibold shadow-lg transition duration-300 transform hover:scale-105"
             >
               Apply Now
