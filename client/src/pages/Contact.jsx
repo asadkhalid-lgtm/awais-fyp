@@ -94,7 +94,7 @@ const ContactUs = () => {
                   </div>
                   <div className="flex items-center">
                     <icons.Mail className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />
-                    <p className="ml-3">awais@gmail.com</p>
+                    <p className="ml-3">info.flc@ncbae.edu.pk</p>
                   </div>
                 </div>
               </div>

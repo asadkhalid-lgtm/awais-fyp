@@ -28,7 +28,7 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold text-[#D4A66A] mb-4">Contact Us</h4>
             <ul className="space-y-2 text-sm">
-              <li>Email: awais@gmail.com</li>
+              <li>Email: info.flc@ncbae.edu.pk</li>
               <li>Phone: +92 325 5553557</li>
               <li>Address: 173 Major General Sarfaraz Khan road, Shadman 2 Shadman, Lahore, 54000, Pakistan</li>
             </ul>
