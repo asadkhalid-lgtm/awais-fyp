@@ -2,6 +2,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Nav.jsx';
 import Footer from './components/Footer.jsx';
 import Chatbot from './components/Chatbot.jsx';
+import WhatsAppButton from './components/WhatsAppButton.jsx';
 import Home from './components/Home.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
@@ -36,6 +37,7 @@ export default function App() {
       </Routes>
       {!portal && <Footer />}
       <Chatbot />
+      <WhatsAppButton />
     </>
   );
 }
