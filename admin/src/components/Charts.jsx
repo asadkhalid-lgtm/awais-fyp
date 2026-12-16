@@ -2,24 +2,29 @@
 export const COLORS = { green: '#1F7A4D', purple: '#6F2870', gold: '#D4A66A', dark: '#4A1A4D', lilac: '#C79CC9', red: '#C0392B', gray: '#E5E7EB' };
 export const PALETTE = [COLORS.purple, COLORS.gold, COLORS.green, COLORS.dark, '#B07A2E', '#2E9461', COLORS.lilac, '#4A1A4D'];
 
-export function StatCard({ label, value, sub, color = COLORS.green }) {
+export function StatCard({ label, value, sub, color = COLORS.purple }) {
+  const alert = color === COLORS.red;
   return (
-    <div className="bg-white rounded-xl shadow p-4 border-l-4" style={{ borderColor: color }}>
-      <div className="text-xs uppercase tracking-wide text-gray-500">{label}</div>
-      <div className="text-2xl font-extrabold mt-1 break-words" style={{ color }}>{value}</div>
+    <div className="bg-white rounded-lg border border-gray-200 p-4 min-w-0">
+      <div className="flex items-center gap-2 text-xs font-medium text-gray-500">
+        {color && <span className="w-2 h-2 rounded-full shrink-0" style={{ background: color }} />}
+        <span className="truncate">{label}</span>
+      </div>
+      <div className={`text-2xl font-semibold mt-2 tabular-nums break-words ${alert ? 'text-red-600' : 'text-gray-900'}`}>{value}</div>
       {sub && <div className="text-xs text-gray-500 mt-1">{sub}</div>}
     </div>
   );
 }
 /** items: [label, value, sub?, color?] */
 export const StatGrid = ({ items }) => (
-  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+  <div className={`grid grid-cols-2 gap-3 sm:gap-4 mb-6 ${items.length % 4 !== 0 && items.length % 3 === 0 ? 'lg:grid-cols-3' : 'xl:grid-cols-4'}`}>
     {items.map(([label, value, sub, color]) => <StatCard key={label} label={label} value={value} sub={sub} color={color} />)}
   </div>
 );
 export const Panel = ({ title, children, className = '' }) => (
-  <div className={`bg-white rounded-xl shadow p-4 sm:p-5 min-w-0 ${className}`}>
-    <h3 className="font-bold text-[#6F2870] mb-4">{title}</h3>{children}
+  <div className={`bg-white rounded-lg border border-gray-200 min-w-0 ${className}`}>
+    <h3 className="px-5 py-3.5 border-b border-gray-100 text-sm font-semibold text-gray-900">{title}</h3>
+    <div className="p-5">{children}</div>
   </div>
 );
 export const Empty = () => <p className="text-gray-400 text-sm py-6 text-center">No data yet</p>;
@@ -33,7 +38,7 @@ export function HBar({ data, max, unit = '' }) {
       {data.map((d, i) => (
         <div key={d.label}>
           <div className="flex justify-between text-xs text-gray-600 mb-1 gap-2"><span className="truncate">{d.label}</span><b>{d.text ?? `${d.value}${unit}`}</b></div>
-          <div className="h-3 rounded-full bg-gray-100 overflow-hidden">
+          <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
             <div className="h-full rounded-full transition-all" style={{ width: `${Math.max((d.value / top) * 100, d.value ? 3 : 0)}%`, background: d.color || PALETTE[i % PALETTE.length] }} />
           </div>
         </div>

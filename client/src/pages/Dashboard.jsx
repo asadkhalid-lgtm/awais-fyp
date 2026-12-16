@@ -61,12 +61,12 @@ function RegistrationForm({ email, onSubmitted }) {
 
 /* ---------- Small helpers ---------- */
 const Table = ({ head, children }) => (
-  <div className="overflow-x-auto"><table className="min-w-full bg-white border border-gray-200 rounded-lg">
-    <thead><tr className="bg-[#4A1A4D] text-white text-sm">{head.map((h) => <th key={h} className="py-3 px-4 text-left font-semibold">{h}</th>)}</tr></thead>
+  <div className="overflow-x-auto bg-white rounded-lg border border-gray-200"><table className="min-w-[560px] w-full">
+    <thead><tr className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wide border-b border-gray-200">{head.map((h) => <th key={h} className="py-3 px-4 text-left font-medium">{h}</th>)}</tr></thead>
     <tbody className="text-gray-700 text-sm">{children}</tbody>
   </table></div>
 );
-const Empty = ({ children }) => <p className="text-gray-500 py-10 text-center">{children}</p>;
+const Empty = ({ children }) => <div className="bg-white rounded-lg border border-gray-200 text-gray-500 py-12 text-center text-sm">{children}</div>;
 const Td = ({ children, className = '' }) => <td className={`py-3 px-4 border-b border-gray-100 ${className}`}>{children}</td>;
 
 /* ---------- Stats helpers ---------- */
@@ -115,7 +115,7 @@ function Timetable({ rows }) {
       <StatGrid items={[['Classes / Week', rows.length], ['Hours / Week', `${rows.reduce((s, r) => s + hrs(r), 0)}h`, null, COLORS.purple], ['Subjects', new Set(rows.map((r) => r.subject)).size, null, COLORS.gold], ['Class Days', perDay.length, perDay.map((d) => d.label).join(', '), COLORS.dark]]} />
       <Table head={['Day', 'Subject', 'Timing', 'Room', 'Teacher']}>
         {rows.map((r) => (
-          <tr key={r._id} className="hover:bg-[#F6EDF6]">
+          <tr key={r._id} className="hover:bg-gray-50">
             <Td className="font-semibold text-[#6F2870]">{r.day}</Td><Td className="font-medium">{r.subject}</Td>
             <Td className="whitespace-nowrap">{fmt(r.startTime)} – {fmt(r.endTime)}</Td><Td>{r.room || '—'}</Td><Td>{r.teacher || '—'}</Td>
           </tr>))}
@@ -130,7 +130,7 @@ function Subjects({ rows }) {
     <>
       <StatGrid items={[['Subjects', rows.length], ['Credit Hours', credits, null, COLORS.purple], ['Avg Credit Hours', (credits / rows.length).toFixed(1), null, COLORS.gold], ['Teacher Assigned', `${rows.filter((x) => x.teacher).length} / ${rows.length}`, null, COLORS.dark]]} />
       <Table head={['Code', 'Subject', 'Credit Hours', 'Teacher']}>{rows.map((s) => (
-        <tr key={s._id} className="hover:bg-[#F6EDF6]"><Td>{s.code}</Td><Td className="font-medium">{s.name}</Td><Td>{s.creditHours}</Td><Td>{s.teacher || '—'}</Td></tr>))}</Table>
+        <tr key={s._id} className="hover:bg-gray-50"><Td>{s.code}</Td><Td className="font-medium">{s.name}</Td><Td>{s.creditHours}</Td><Td>{s.teacher || '—'}</Td></tr>))}</Table>
     </>
   );
 }
@@ -168,11 +168,11 @@ function Fees({ rows }) {
   const f = feeSum(rows);
   return (
     <>
-      <StatGrid items={[['Total Billed', pkr(f.all)], ['Paid', pkr(f.paid), `${rows.filter((x) => x.status === 'paid').length} challan(s)`, COLORS.purple], ['Due', pkr(f.due), `${rows.filter((x) => x.status !== 'paid').length} challan(s)`, f.due ? COLORS.green : COLORS.purple], ['Paid So Far', `${f.all ? Math.round((f.paid / f.all) * 100) : 0}%`, null, COLORS.gold]]} />
+      <StatGrid items={[['Total Billed', pkr(f.all)], ['Paid', pkr(f.paid), `${rows.filter((x) => x.status === 'paid').length} challan(s)`, COLORS.purple], ['Due', pkr(f.due), `${rows.filter((x) => x.status !== 'paid').length} challan(s)`, f.due ? COLORS.gold : COLORS.green], ['Paid So Far', `${f.all ? Math.round((f.paid / f.all) * 100) : 0}%`, null, COLORS.gold]]} />
       <Panel title="Fee Status" className="mb-6"><Donut format={(n) => n.toLocaleString()} center={`${f.all ? Math.round((f.paid / f.all) * 100) : 0}%`} data={feeDonut(f)} /></Panel>
       <Table head={['Description', 'Amount (PKR)', 'Due Date', 'Status']}>{rows.map((x) => (
         <tr key={x._id}><Td className="font-medium">{x.title}</Td><Td>{x.amount.toLocaleString()}</Td><Td>{x.dueDate ? new Date(x.dueDate).toLocaleDateString() : '—'}</Td>
-          <Td><span className={`px-2 py-1 rounded-full text-xs font-semibold ${x.status === 'paid' ? 'bg-[#E8F5EE] text-[#17603B]' : 'bg-red-100 text-red-700'}`}>{x.status}</span></Td></tr>))}</Table>
+          <Td><span className={`px-2 py-0.5 rounded-md text-xs font-medium ${x.status === 'paid' ? 'bg-[#E8F5EE] text-[#17603B]' : 'bg-[#FBF3E3] text-[#9A6A1F]'}`}>{x.status}</span></Td></tr>))}</Table>
     </>
   );
 }
@@ -183,7 +183,7 @@ function Notices({ rows }) {
     <>
       <StatGrid items={[['Total Notices', rows.length], ['This Month', month, null, COLORS.purple], ['Latest', new Date(rows[0].createdAt).toLocaleDateString(), null, COLORS.gold]]} />
       <div className="space-y-4">{rows.map((n) => (
-        <div key={n._id} className="border-l-4 border-[#D4A66A] bg-gray-50 p-4 rounded">
+        <div key={n._id} className="bg-white border border-gray-200 rounded-lg p-4">
           <div className="flex justify-between gap-2"><h3 className="font-semibold text-gray-800">{n.title}</h3><span className="text-xs text-gray-500">{new Date(n.createdAt).toLocaleDateString()}</span></div>
           <p className="text-gray-700 text-sm mt-1 whitespace-pre-line">{n.body}</p></div>))}</div>
     </>
@@ -192,7 +192,7 @@ function Notices({ rows }) {
 function Profile({ d, email, semester }) {
   const rows = [['Full Name', d.fullName], ['Father\'s Name', d.fatherName], ['Email', email], ['Phone', d.phone], ['Address', d.address], ['Program', d.programSelection], ['Current Semester', semester], ['Matric Marks', d.matricMarks], ['Intermediate Marks', d.intermediateMarks], ['High School Marks', d.highSchoolMarks]];
   return <div className="grid sm:grid-cols-2 gap-3">{rows.map(([k, v]) => (
-    <div key={k} className="bg-gray-50 rounded-lg p-3"><div className="text-xs uppercase text-gray-500">{k}</div><div className="font-medium text-gray-800">{v}</div></div>))}</div>;
+    <div key={k} className="bg-white border border-gray-200 rounded-lg p-4"><div className="text-xs font-medium text-gray-500">{k}</div><div className="font-medium text-gray-900 mt-1">{v}</div></div>))}</div>;
 }
 
 /* ---------- Page ---------- */
@@ -227,54 +227,58 @@ export default function Dashboard() {
   const logout = () => { signOut(); navigate('/sign-in'); };
   if (status === 'loading') return <div className="min-h-screen flex items-center justify-center text-gray-600">Loading dashboard...</div>;
   if (status === 'error') return (
-    <div className="min-h-screen flex items-center justify-center"><div className="bg-white p-8 rounded-lg shadow-xl text-center">
+    <div className="min-h-screen flex items-center justify-center"><div className="bg-white p-8 rounded-lg border border-gray-200 text-center">
       <h2 className="text-2xl font-bold text-red-600 mb-4">Error Loading Dashboard</h2><p className="mb-6">{error}</p>
       <button onClick={logout} className="px-4 py-2 bg-[#1F7A4D] hover:bg-[#17603B] text-white rounded-md">Sign Out</button></div></div>
   );
 
   const detail = me?.studentDetails;
+  const initials = (detail?.fullName || loggedInUser?.email || 'S').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
   return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-[#2E0F33] text-white shadow-md">
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3 font-bold hover:text-[#D4A66A] transition">
-            <img src="/logo.png" alt="" className="h-10 w-auto" /><span className="hidden sm:inline">NCBA&E Student Portal</span>
+    <div className="min-h-screen bg-[#F4F5F7]">
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <Link to="/" className="flex items-center gap-3 min-w-0">
+            <img src="/logo.png" alt="" className="h-9 w-auto shrink-0" />
+            <div className="leading-tight min-w-0"><div className="text-sm font-semibold text-gray-900 truncate">NCBA&E</div><div className="text-xs text-gray-500">Student Portal</div></div>
           </Link>
-          <div className="flex items-center gap-4 text-sm">
-            <span className="hidden md:inline opacity-90">{loggedInUser?.email}</span>
-            <button onClick={logout} className="px-4 py-2 rounded-lg bg-white/10 hover:bg-[#D4A66A] hover:text-[#2E0F33] font-semibold transition">Sign Out</button>
+          <div className="flex items-center gap-3 text-sm">
+            <span className="hidden md:inline text-gray-600">{loggedInUser?.email}</span>
+            <button onClick={logout} className="px-3.5 py-1.5 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-50 font-medium transition">Sign out</button>
           </div>
         </div>
       </header>
 
       {status !== 'approved' ? (
         <main className="max-w-3xl mx-auto p-4 py-10">
-          <div className="bg-white p-8 rounded-lg shadow-xl">
+          <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
             {status === 'incomplete' && <RegistrationForm email={me.user.email} onSubmitted={loadMe} />}
             {status === 'pending' && (
-              <div className="text-center"><h2 className="text-2xl font-bold text-[#B07A2E] mb-4">Registration Awaiting Approval</h2>
-                <p className="text-gray-700">Thank you for submitting your details! Your registration is under review. Your timetable and subjects will appear here once the admin approves you.</p>
-                <button onClick={loadMe} className="mt-6 px-6 py-3 bg-[#1F7A4D] text-white rounded-xl font-semibold hover:bg-[#17603B]">Check Status</button></div>
+              <div className="text-center"><h2 className="text-xl font-semibold text-gray-900 mb-3">Registration awaiting approval</h2>
+                <p className="text-gray-600 text-sm">Thank you for submitting your details! Your registration is under review. Your timetable and subjects will appear here once the admin approves you.</p>
+                <button onClick={loadMe} className="mt-6 px-5 py-2.5 bg-[#1F7A4D] text-white rounded-md text-sm font-medium hover:bg-[#17603B]">Check status</button></div>
             )}
           </div>
         </main>
       ) : (
-        <>
-          <section className="bg-[linear-gradient(to_bottom,#2E0F33,#6F2870)] text-white">
-            <div className="max-w-7xl mx-auto px-4 py-8">
-              <h1 className="text-3xl font-extrabold">Welcome, {detail?.fullName}</h1>
-              <p className="opacity-90 mt-1">{detail?.programSelection} · Semester {me.user.semester}</p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+          <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-5 flex items-center gap-4 mb-6">
+            <div className="w-12 h-12 shrink-0 rounded-full bg-[#6F2870] text-white font-semibold flex items-center justify-center">{initials}</div>
+            <div className="min-w-0 flex-1">
+              <h1 className="text-lg font-semibold text-gray-900 truncate">{detail?.fullName}</h1>
+              <p className="text-sm text-gray-500 truncate">{detail?.programSelection} · Semester {me.user.semester}</p>
             </div>
-          </section>
-          <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row gap-6">
-            <nav className="md:w-56 shrink-0 bg-white rounded-lg shadow p-2 flex md:flex-col overflow-x-auto gap-1">
+            <span className="hidden sm:inline px-2.5 py-1 rounded-md bg-[#E8F5EE] text-[#17603B] text-xs font-medium">Approved</span>
+          </div>
+          <div className="flex flex-col md:flex-row gap-6">
+            <nav className="md:w-52 shrink-0 flex md:flex-col overflow-x-auto md:overflow-visible gap-1 md:sticky md:top-24 md:self-start">
               {TABS.map(([k, label]) => (
                 <button key={k} onClick={() => setTab(k)}
-                  className={`text-left whitespace-nowrap px-4 py-3 rounded-md font-medium transition ${tab === k ? 'bg-[#6F2870] text-white' : 'text-gray-700 hover:bg-[#F6EDF6] hover:text-[#6F2870]'}`}>{label}</button>
+                  className={`text-left whitespace-nowrap px-4 py-2.5 rounded-md text-sm font-medium transition md:border-l-2 md:rounded-l-none ${tab === k ? 'bg-white text-[#6F2870] border-[#D4A66A] shadow-[0_0_0_1px_#e5e7eb]' : 'text-gray-600 border-transparent hover:bg-white hover:text-gray-900'}`}>{label}</button>
               ))}
             </nav>
-            <main className="flex-1 bg-white rounded-lg shadow p-6 min-w-0">
-              <h2 className="text-2xl font-bold text-[#6F2870] mb-4">{TABS.find(([k]) => k === tab)[1]}</h2>
+            <main className="flex-1 min-w-0">
+              <h2 className="text-xl font-semibold text-gray-900 mb-5">{TABS.find(([k]) => k === tab)[1]}</h2>
               {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
               {tab === 'profile' ? <Profile d={detail} email={me.user.email} semester={me.user.semester} />
                 : (tab === 'overview' ? !KEYS.every((k) => data[k]) : !data[tab]) ? <Empty>Loading...</Empty>
@@ -282,7 +286,7 @@ export default function Dashboard() {
                 : { timetable: Timetable, subjects: Subjects, attendance: Attendance, results: Results, fees: Fees, notices: Notices }[tab]({ rows: data[tab] })}
             </main>
           </div>
-        </>
+        </div>
       )}
     </div>
   );

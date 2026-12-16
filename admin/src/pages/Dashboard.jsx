@@ -14,7 +14,7 @@ export default function Dashboard() {
   const gradeColors = { A: COLORS.purple, B: COLORS.dark, C: COLORS.gold, D: '#B07A2E', F: COLORS.red };
   return (
     <div>
-      <h1 className="text-3xl font-bold text-[#6F2870] mb-6">Dashboard</h1>
+      <h1 className="text-xl font-semibold text-gray-900 mb-5">Dashboard</h1>
       <StatGrid items={[
         ['Total Students', s.students], ['Pending Approval', s.pending, 'waiting for admin', COLORS.gold], ['Approved', s.approved, null, COLORS.purple], ['Incomplete', s.incomplete, 'form not submitted', COLORS.dark],
         ['Subjects', s.subjects], ['Timetable Entries', s.timetable, null, COLORS.purple], ['Notices', s.notices, null, COLORS.gold],
