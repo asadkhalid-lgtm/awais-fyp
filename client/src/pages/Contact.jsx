@@ -86,7 +86,7 @@ const ContactUs = () => {
                 <div className="space-y-4 text-gray-600">
                   <div className="flex items-start">
                     <icons.MapPin className="flex-shrink-0 h-6 w-6 text-[#1F7A4D] mt-1" />
-                    <p className="ml-3">canal road ,<br/>lahore punjab pakistan</p>
+                    <p className="ml-3">173 Major General Sarfaraz Khan road, Shadman 2 Shadman,<br/> Lahore, 54000, Pakistan</p>
                   </div>
                   <div className="flex items-center">
                     <icons.Phone className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />
