@@ -80,7 +80,23 @@ const attBars = (rows) => rows.map((a) => ({ label: a.subject?.name || '—', va
 const markBars = (rows) => rows.map((r) => ({ label: r.subject?.name || '—', value: total(r), color: total(r) < 50 ? COLORS.red : COLORS.purple }));
 const feeDonut = (f) => [{ label: 'Paid', value: f.paid, color: COLORS.purple }, { label: 'Due', value: f.due, color: COLORS.gold }];
 
-function Overview({ d }) {
+// Group attendance/result rows by the semester of their subject (newest semester first)
+const bySemester = (rows) => {
+  const m = new Map();
+  rows.forEach((r) => { const s = r.subject?.semester || 0; m.set(s, [...(m.get(s) || []), r]); });
+  return [...m.entries()].sort((a, b) => b[0] - a[0]);
+};
+const SemHeading = ({ sem, current }) => (
+  <div className="flex items-center gap-3 mb-4 pb-2 border-b-2 border-[#D4A66A]">
+    <h3 className="text-lg font-semibold text-[#6F2870]">{sem ? `Semester ${sem}` : 'Other'}</h3>
+    {current && <span className="px-2 py-0.5 rounded-md bg-[#E8F5EE] text-[#17603B] text-xs font-medium">Current</span>}
+  </div>
+);
+
+function Overview({ d: all, semester }) {
+  // Overview shows the current semester only
+  const inSem = (rows) => rows.filter((r) => r.subject?.semester === semester);
+  const d = { ...all, attendance: inSem(all.attendance), results: inSem(all.results) };
   const att = sumAtt(d.attendance), fee = feeSum(d.fees), res = d.results;
   const avg = res.length ? Math.round(res.reduce((s, r) => s + total(r), 0) / res.length) : 0;
   const perDay = DAYS.map((day) => ({ label: day.slice(0, 3), value: d.timetable.filter((r) => r.day === day).reduce((s, r) => s + hrs(r), 0) })).filter((x) => x.value);
@@ -131,8 +147,13 @@ function Subjects({ rows }) {
     </>
   );
 }
-function Attendance({ rows }) {
+function Attendance({ rows, profile }) {
   if (!rows.length) return <Empty>No attendance has been recorded yet.</Empty>;
+  return <>{bySemester(rows).map(([sem, list]) => (
+    <section key={sem} className="mb-10"><SemHeading sem={sem} current={sem === profile.semester} /><AttendanceSection rows={list} /></section>
+  ))}</>;
+}
+function AttendanceSection({ rows }) {
   const s = sumAtt(rows), low = rows.filter((a) => attPct(a) < 75).length, best = [...rows].sort((a, b) => attPct(b) - attPct(a))[0];
   return (
     <>
@@ -148,13 +169,18 @@ function Attendance({ rows }) {
 }
 function Results({ rows, profile }) {
   if (!rows.length) return <Empty>No results have been published yet.</Empty>;
+  return <>{bySemester(rows).map(([sem, list]) => (
+    <section key={sem} className="mb-10"><SemHeading sem={sem} current={sem === profile.semester} /><ResultSection rows={list} profile={{ ...profile, semester: sem }} /></section>
+  ))}</>;
+}
+function ResultSection({ rows, profile }) {
   const obtained = rows.reduce((s, r) => s + total(r), 0), max = rows.length * 100, pct = Math.round((obtained / max) * 100);
   const best = [...rows].sort((a, b) => total(b) - total(a))[0];
   return (
     <>
       <StatGrid items={[['Total Marks', `${obtained} / ${max}`, null], ['Percentage', `${pct}%`, `Grade ${grade(pct)}`, COLORS.purple], ['Subjects Passed', `${rows.filter((r) => total(r) >= 50).length} / ${rows.length}`, 'pass mark 50', COLORS.dark], ['Best Subject', best.subject?.name, `${total(best)} / 100`, COLORS.gold]]} />
       <Panel title="Marks by Subject (out of 100)" className="mb-6"><VBar max={100} data={markBars(rows)} /></Panel>
-      <div className="flex justify-end mb-3"><button onClick={() => downloadResult(rows, profile)} className="px-4 py-2 bg-[#1F7A4D] hover:bg-[#17603B] text-white rounded-md text-sm font-medium transition">Download Result Card (PDF)</button></div>
+      <div className="flex justify-end mb-3"><button onClick={() => downloadResult(rows, profile)} className="px-4 py-2 bg-[#1F7A4D] hover:bg-[#17603B] text-white rounded-md text-sm font-medium transition">Download Semester {profile.semester} Result Card (PDF)</button></div>
       <Table head={['Subject', 'Midterm', 'Sessional', 'Final', 'Total', 'Grade']}>{rows.map((r) => (
         <tr key={r._id}><Td className="font-medium">{r.subject?.name}</Td><Td>{r.midterm}</Td><Td>{r.sessional}</Td><Td>{r.final}</Td>
           <Td className="font-semibold">{total(r)}</Td><Td><span className={grade(total(r)) === 'F' ? 'text-red-600 font-semibold' : 'font-semibold text-[#1F7A4D]'}>{grade(total(r))}</span></Td></tr>))}</Table>
@@ -291,7 +317,7 @@ export default function Dashboard() {
               {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
               {tab === 'profile' ? <Profile d={detail} email={me.user.email} semester={me.user.semester} />
                 : (tab === 'overview' ? !KEYS.every((k) => data[k]) : !data[tab]) ? <Empty>Loading...</Empty>
-                : tab === 'overview' ? <Overview d={data} />
+                : tab === 'overview' ? <Overview d={data} semester={me.user.semester} />
                 : { timetable: Timetable, subjects: Subjects, attendance: Attendance, results: Results, fees: Fees, notices: Notices }[tab]({ rows: data[tab], profile: { detail, email: me.user.email, semester: me.user.semester } })}
             </main>
           </div>
