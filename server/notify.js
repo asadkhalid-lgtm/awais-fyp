@@ -39,3 +39,10 @@ export const onAttendance = safe(async (a) => {
   if (a.totalClasses && pct < 75) await notify(a.student, { type: 'attendance', title: 'Low attendance warning', message: `Your attendance in ${s?.name || 'a subject'} is ${pct}%, below the required 75%.`, link: 'attendance' });
 });
 export const onResultsBulk = safe(async (student, count) => notify(student, { type: 'result', title: 'Results published', message: `Results for ${count} subject${count > 1 ? 's' : ''} have been published.`, link: 'results' }));
+export const onAttendanceBulk = safe(async (student, saved) => {
+  const subs = await Subject.find({ _id: { $in: saved.map((s) => s.subject) } }).select('name').lean();
+  const name = Object.fromEntries(subs.map((s) => [String(s._id), s.name]));
+  await notify(student, { type: 'attendance', title: 'Attendance updated', message: `Attendance was updated for ${saved.length} subject${saved.length > 1 ? 's' : ''}.`, link: 'attendance' });
+  const low = saved.filter((s) => s.totalClasses && (s.attended / s.totalClasses) * 100 < 75).map((s) => `${name[String(s.subject)] || 'Subject'} (${Math.round((s.attended / s.totalClasses) * 100)}%)`);
+  if (low.length) await notify(student, { type: 'attendance', title: 'Low attendance warning', message: `Below the required 75%: ${low.join(', ')}.`, link: 'attendance' });
+});

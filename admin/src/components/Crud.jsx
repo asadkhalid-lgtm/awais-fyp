@@ -6,7 +6,7 @@ import { StatGrid } from './Charts.jsx';
 export { PROGRAMS };
 export const SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-export default function Crud({ title, endpoint, fields, columns, filters = [], defaults = {}, summary }) {
+export default function Crud({ title, endpoint, fields, columns, filters = [], defaults = {}, summary, canAdd = true }) {
   const [rows, setRows] = useState([]);
   const [students, setStudents] = useState([]);
   const [subjects, setSubjects] = useState([]);
@@ -64,7 +64,7 @@ export default function Crud({ title, endpoint, fields, columns, filters = [], d
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <h1 className="text-xl font-semibold text-gray-900">{title}</h1>
-        <button onClick={() => setForm({ ...defaults })} className="px-4 py-2 bg-[#1F7A4D] hover:bg-[#17603B] text-white text-sm font-medium rounded-md">+ Add New</button>
+        {canAdd && <button onClick={() => setForm({ ...defaults })} className="px-4 py-2 bg-[#1F7A4D] hover:bg-[#17603B] text-white text-sm font-medium rounded-md">+ Add New</button>}
       </div>
       {filters.length > 0 && (
         <div className="flex flex-wrap gap-3 mb-4">{filters.map((k) => { const f = fields.find((x) => x.key === k); return (

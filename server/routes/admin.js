@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { requireAuth } from '../middleware/auth.js';
 import { User, StudentDetail, Subject, Timetable, Notice, Attendance, Result, Fee, Notification } from '../models/index.js';
-import { notify, onResultsBulk, onNotice, onTimetable, onFee, onResult, onAttendance } from '../notify.js';
+import { notify, onAttendanceBulk, onResultsBulk, onNotice, onTimetable, onFee, onResult, onAttendance } from '../notify.js';
 
 const r = Router();
 r.use(requireAuth('admin'));
@@ -96,6 +96,25 @@ r.post('/subjects/teachers', async (req, res) => {
   await Subject.bulkWrite(ops);
   await Timetable.bulkWrite(ttOps);
   res.json({ message: `Teacher updated for ${ops.length} subject(s).` });
+});
+
+r.post('/attendance/bulk', async (req, res) => {
+  const { student, entries } = req.body;
+  if (!student || !Array.isArray(entries)) return res.status(400).json({ message: 'Student and attendance are required.' });
+  if (!(await User.exists({ _id: student, role: 'student' }))) return res.status(404).json({ message: 'Student not found.' });
+  const ops = [], saved = [];
+  for (const e of entries) {
+    if (e.totalClasses === '' && e.attended === '') continue;
+    const total = Number(e.totalClasses || 0), att = Number(e.attended || 0);
+    if ([total, att].some((n) => Number.isNaN(n) || n < 0)) return res.status(400).json({ message: 'Attendance numbers must be 0 or more.' });
+    if (att > total) return res.status(400).json({ message: 'Attended classes cannot be more than total classes.' });
+    ops.push({ updateOne: { filter: { student, subject: e.subject }, update: { $set: { totalClasses: total, attended: att } }, upsert: true } });
+    saved.push({ subject: e.subject, totalClasses: total, attended: att });
+  }
+  if (!ops.length) return res.status(400).json({ message: 'Enter attendance for at least one subject.' });
+  await Attendance.bulkWrite(ops);
+  await onAttendanceBulk(student, saved);
+  res.json({ message: `${ops.length} attendance record(s) saved.` });
 });
 
 r.post('/results/bulk', async (req, res) => {

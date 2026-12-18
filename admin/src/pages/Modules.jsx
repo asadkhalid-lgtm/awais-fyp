@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Crud, { PROGRAMS, SEMESTERS } from '../components/Crud.jsx';
 import BulkResults from '../components/BulkResults.jsx';
 import BulkTeachers from '../components/BulkTeachers.jsx';
+import BulkAttendance from '../components/BulkAttendance.jsx';
 import { COLORS } from '../components/Charts.jsx';
 
 const hrs = (r) => { const [a, b] = r.startTime.split(':').map(Number), [c, d] = r.endTime.split(':').map(Number); return (c * 60 + d - a * 60 - b) / 60; };
@@ -37,18 +38,22 @@ export const Notices = () => (
     columns={[{ label: 'Title', render: (r) => <b>{r.title}</b> }, { label: 'For', render: (r) => `${r.program} / ${r.semester ? `Sem ${r.semester}` : 'All sems'}` }, { label: 'Date', render: (r) => new Date(r.createdAt).toLocaleDateString() }]} />
 );
 
-export const Attendance = () => (
-  <Crud title="Attendance" summary={(r) => [['Records', r.length], ['Average Attendance', `${avg(r.map(pctOf))}%`, null, COLORS.purple], ['Below 75%', r.filter((x) => x.totalClasses && pctOf(x) < 75).length, 'short attendance', COLORS.red], ['Full Attendance', r.filter((x) => x.totalClasses && x.attended === x.totalClasses).length, null, COLORS.gold]]} endpoint="attendance" filters={['student']}
+export const Attendance = () => {
+  const [n, setN] = useState(0);
+  return (<>
+  <BulkAttendance onSaved={() => setN(n + 1)} />
+  <Crud key={n} canAdd={false} title="Attendance" summary={(r) => [['Records', r.length], ['Average Attendance', `${avg(r.map(pctOf))}%`, null, COLORS.purple], ['Below 75%', r.filter((x) => x.totalClasses && pctOf(x) < 75).length, 'short attendance', COLORS.red], ['Full Attendance', r.filter((x) => x.totalClasses && x.attended === x.totalClasses).length, null, COLORS.gold]]} endpoint="attendance" filters={['student']}
     fields={[stu, sub, { key: 'totalClasses', label: 'Total Classes', type: 'number' }, { key: 'attended', label: 'Classes Attended', type: 'number' }]}
     columns={[{ label: 'Student', render: (r) => r.student?.email }, { label: 'Subject', render: (r) => r.subject?.name }, { label: 'Total', render: (r) => r.totalClasses }, { label: 'Attended', render: (r) => r.attended },
       { label: '%', render: (r) => (r.totalClasses ? Math.round((r.attended / r.totalClasses) * 100) : 0) + '%' }]} />
-);
+  </>);
+};
 
 export const Results = () => {
   const [n, setN] = useState(0);
   return (<>
   <BulkResults onSaved={() => setN(n + 1)} />
-  <Crud key={n} title="Results" summary={(r) => [['Records', r.length], ['Average Total', `${avg(r.map(tot))} / 100`, null, COLORS.purple], ['Pass Rate (50+)', `${r.length ? Math.round((r.filter((x) => tot(x) >= 50).length / r.length) * 100) : 0}%`, null, COLORS.gold], ['Highest Total', r.length ? Math.max(...r.map(tot)) : 0, null, COLORS.dark]]} endpoint="results" filters={['student']}
+  <Crud key={n} title="Results" summary={(r) => [['Records', r.length], ['Average Total', `${avg(r.map(tot))} / 100`, null, COLORS.purple], ['Pass Rate (50+)', `${r.length ? Math.round((r.filter((x) => tot(x) >= 50).length / r.length) * 100) : 0}%`, null, COLORS.gold], ['Highest Total', r.length ? Math.max(...r.map(tot)) : 0, null, COLORS.dark]]} endpoint="results" canAdd={false} filters={['student']}
     fields={[stu, sub, { key: 'midterm', label: 'Midterm Marks', type: 'number' }, { key: 'sessional', label: 'Sessional Marks', type: 'number' }, { key: 'final', label: 'Final Marks', type: 'number' }]}
     columns={[{ label: 'Student', render: (r) => r.student?.email }, { label: 'Subject', render: (r) => r.subject?.name }, { label: 'Mid', render: (r) => r.midterm }, { label: 'Sessional', render: (r) => r.sessional }, { label: 'Final', render: (r) => r.final }, { label: 'Total', render: (r) => <b>{r.midterm + r.sessional + r.final}</b> }]} />
   </>);
