@@ -5,7 +5,6 @@ export default function Footer() {
     
       <footer className="bg-[#2E0F33] text-gray-200 py-10 border-t-4 border-[#D4A66A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Logo and Description */}
           <div className="col-span-1 md:col-span-2">
             <h3 className="text-2xl font-bold text-white mb-4">EduConnect</h3>
             <p className="text-sm">
@@ -13,7 +12,6 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h4 className="text-lg font-semibold text-[#D4A66A] mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm">
@@ -24,7 +22,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
             <h4 className="text-lg font-semibold text-[#D4A66A] mb-4">Contact Us</h4>
             <ul className="space-y-2 text-sm">

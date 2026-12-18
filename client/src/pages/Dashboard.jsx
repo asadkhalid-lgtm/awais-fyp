@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext.jsx';
 import { api } from '../api.js';
+import NotificationBell from '../components/NotificationBell.jsx';
+import { downloadChallan, downloadResult } from '../utils/pdf.js';
 import { StatGrid, Panel, HBar, VBar, Donut, COLORS } from '../components/Charts.jsx';
 
 const TABS = [
@@ -11,7 +13,6 @@ const TABS = [
 import { programNames as PROGRAMS } from '../data/degreePrograms.js';
 const inputCls = 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B07A2E]';
 
-/* ---------- Registration form (status: incomplete) ---------- */
 function RegistrationForm({ email, onSubmitted }) {
   const [f, setF] = useState({ fullName: '', fatherName: '', phone: '', matricMarks: '', intermediateMarks: '', address: '', highSchoolMarks: '', programSelection: '' });
   const [error, setError] = useState('');
@@ -26,7 +27,6 @@ function RegistrationForm({ email, onSubmitted }) {
       onSubmitted();
     } catch (err) { setError(err.message); } finally { setLoading(false); }
   };
-  // NOTE: a plain function (not a component) so inputs are not re-mounted on every keystroke
   const field = (k, label, type = 'text', extra = {}) => (
     <div key={k}><label className="block text-gray-700 text-sm font-medium mb-2">{label}</label>
       <input className={inputCls} type={type} value={f[k]} onChange={set(k)} required {...extra} /></div>
@@ -59,7 +59,6 @@ function RegistrationForm({ email, onSubmitted }) {
   );
 }
 
-/* ---------- Small helpers ---------- */
 const Table = ({ head, children }) => (
   <div className="overflow-x-auto bg-white rounded-lg border border-gray-200"><table className="min-w-[560px] w-full">
     <thead><tr className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wide border-b border-gray-200">{head.map((h) => <th key={h} className="py-3 px-4 text-left font-medium">{h}</th>)}</tr></thead>
@@ -69,11 +68,10 @@ const Table = ({ head, children }) => (
 const Empty = ({ children }) => <div className="bg-white rounded-lg border border-gray-200 text-gray-500 py-12 text-center text-sm">{children}</div>;
 const Td = ({ children, className = '' }) => <td className={`py-3 px-4 border-b border-gray-100 ${className}`}>{children}</td>;
 
-/* ---------- Stats helpers ---------- */
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const hrs = (r) => { const [a, b] = r.startTime.split(':').map(Number), [c, d] = r.endTime.split(':').map(Number); return (c * 60 + d - a * 60 - b) / 60; };
 const attPct = (a) => (a.totalClasses ? Math.round((a.attended / a.totalClasses) * 100) : 0);
-const total = (r) => r.midterm + r.sessional + r.final; // each subject is out of 100
+const total = (r) => r.midterm + r.sessional + r.final;
 const grade = (p) => (p >= 80 ? 'A' : p >= 70 ? 'B' : p >= 60 ? 'C' : p >= 50 ? 'D' : 'F');
 const pkr = (n) => `PKR ${n.toLocaleString()}`;
 const sumAtt = (rows) => { const a = rows.reduce((s, x) => s + x.attended, 0), t = rows.reduce((s, x) => s + x.totalClasses, 0); return { a, t, pct: t ? Math.round((a / t) * 100) : 0 }; };
@@ -82,7 +80,6 @@ const attBars = (rows) => rows.map((a) => ({ label: a.subject?.name || '—', va
 const markBars = (rows) => rows.map((r) => ({ label: r.subject?.name || '—', value: total(r), color: total(r) < 50 ? COLORS.red : COLORS.purple }));
 const feeDonut = (f) => [{ label: 'Paid', value: f.paid, color: COLORS.purple }, { label: 'Due', value: f.due, color: COLORS.gold }];
 
-/* ---------- Tabs ---------- */
 function Overview({ d }) {
   const att = sumAtt(d.attendance), fee = feeSum(d.fees), res = d.results;
   const avg = res.length ? Math.round(res.reduce((s, r) => s + total(r), 0) / res.length) : 0;
@@ -149,7 +146,7 @@ function Attendance({ rows }) {
     </>
   );
 }
-function Results({ rows }) {
+function Results({ rows, profile }) {
   if (!rows.length) return <Empty>No results have been published yet.</Empty>;
   const obtained = rows.reduce((s, r) => s + total(r), 0), max = rows.length * 100, pct = Math.round((obtained / max) * 100);
   const best = [...rows].sort((a, b) => total(b) - total(a))[0];
@@ -157,22 +154,24 @@ function Results({ rows }) {
     <>
       <StatGrid items={[['Total Marks', `${obtained} / ${max}`, null], ['Percentage', `${pct}%`, `Grade ${grade(pct)}`, COLORS.purple], ['Subjects Passed', `${rows.filter((r) => total(r) >= 50).length} / ${rows.length}`, 'pass mark 50', COLORS.dark], ['Best Subject', best.subject?.name, `${total(best)} / 100`, COLORS.gold]]} />
       <Panel title="Marks by Subject (out of 100)" className="mb-6"><VBar max={100} data={markBars(rows)} /></Panel>
+      <div className="flex justify-end mb-3"><button onClick={() => downloadResult(rows, profile)} className="px-4 py-2 bg-[#1F7A4D] hover:bg-[#17603B] text-white rounded-md text-sm font-medium transition">Download Result Card (PDF)</button></div>
       <Table head={['Subject', 'Midterm', 'Sessional', 'Final', 'Total', 'Grade']}>{rows.map((r) => (
         <tr key={r._id}><Td className="font-medium">{r.subject?.name}</Td><Td>{r.midterm}</Td><Td>{r.sessional}</Td><Td>{r.final}</Td>
           <Td className="font-semibold">{total(r)}</Td><Td><span className={grade(total(r)) === 'F' ? 'text-red-600 font-semibold' : 'font-semibold text-[#1F7A4D]'}>{grade(total(r))}</span></Td></tr>))}</Table>
     </>
   );
 }
-function Fees({ rows }) {
+function Fees({ rows, profile }) {
   if (!rows.length) return <Empty>No fee challans issued.</Empty>;
   const f = feeSum(rows);
   return (
     <>
       <StatGrid items={[['Total Billed', pkr(f.all)], ['Paid', pkr(f.paid), `${rows.filter((x) => x.status === 'paid').length} challan(s)`, COLORS.purple], ['Due', pkr(f.due), `${rows.filter((x) => x.status !== 'paid').length} challan(s)`, f.due ? COLORS.gold : COLORS.green], ['Paid So Far', `${f.all ? Math.round((f.paid / f.all) * 100) : 0}%`, null, COLORS.gold]]} />
       <Panel title="Fee Status" className="mb-6"><Donut format={(n) => n.toLocaleString()} center={`${f.all ? Math.round((f.paid / f.all) * 100) : 0}%`} data={feeDonut(f)} /></Panel>
-      <Table head={['Description', 'Amount (PKR)', 'Due Date', 'Status']}>{rows.map((x) => (
+      <Table head={['Description', 'Amount (PKR)', 'Due Date', 'Status', 'Challan']}>{rows.map((x) => (
         <tr key={x._id}><Td className="font-medium">{x.title}</Td><Td>{x.amount.toLocaleString()}</Td><Td>{x.dueDate ? new Date(x.dueDate).toLocaleDateString() : '—'}</Td>
-          <Td><span className={`px-2 py-0.5 rounded-md text-xs font-medium ${x.status === 'paid' ? 'bg-[#E8F5EE] text-[#17603B]' : 'bg-[#FBF3E3] text-[#9A6A1F]'}`}>{x.status}</span></Td></tr>))}</Table>
+          <Td><span className={`px-2 py-0.5 rounded-md text-xs font-medium ${x.status === 'paid' ? 'bg-[#E8F5EE] text-[#17603B]' : 'bg-[#FBF3E3] text-[#9A6A1F]'}`}>{x.status}</span></Td>
+          <Td><button onClick={() => downloadChallan(x, profile)} className="px-3 py-1.5 bg-[#1F7A4D] hover:bg-[#17603B] text-white rounded-md text-xs font-medium whitespace-nowrap transition">Download PDF</button></Td></tr>))}</Table>
     </>
   );
 }
@@ -195,7 +194,6 @@ function Profile({ d, email, semester }) {
     <div key={k} className="bg-white border border-gray-200 rounded-lg p-4"><div className="text-xs font-medium text-gray-500">{k}</div><div className="font-medium text-gray-900 mt-1">{v}</div></div>))}</div>;
 }
 
-/* ---------- Page ---------- */
 export default function Dashboard() {
   const { loggedInUser, setLoggedInUser, signOut } = useAuth();
   const navigate = useNavigate();
@@ -215,14 +213,14 @@ export default function Dashboard() {
       setError(err.message); setStatus('error');
     }
   };
-  useEffect(() => { loadMe(); }, []); // eslint-disable-line
+  useEffect(() => { loadMe(); }, []);
 
   const KEYS = ['timetable', 'subjects', 'attendance', 'results', 'fees', 'notices'];
   useEffect(() => {
     if (status !== 'approved' || tab === 'profile') return;
     const need = (tab === 'overview' ? KEYS : [tab]).filter((k) => !data[k]);
     need.forEach((k) => api(`/student/${k}`).then((rows) => setData((d) => ({ ...d, [k]: rows }))).catch((e) => setError(e.message)));
-  }, [tab, status]); // eslint-disable-line
+  }, [tab, status]);
 
   const logout = () => { signOut(); navigate('/sign-in'); };
   if (status === 'loading') return <div className="min-h-screen flex items-center justify-center text-gray-600">Loading dashboard...</div>;
@@ -243,6 +241,7 @@ export default function Dashboard() {
             <div className="leading-tight min-w-0"><div className="text-sm font-semibold text-gray-900 truncate">NCBA&E</div><div className="text-xs text-gray-500">Student Portal</div></div>
           </Link>
           <div className="flex items-center gap-3 text-sm">
+            <NotificationBell onOpenTab={(t) => status === 'approved' && TABS.some(([k]) => k === t) && setTab(t)} />
             <span className="hidden md:inline text-gray-600">{loggedInUser?.email}</span>
             <button onClick={logout} className="px-3.5 py-1.5 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-50 font-medium transition">Sign out</button>
           </div>
@@ -283,7 +282,7 @@ export default function Dashboard() {
               {tab === 'profile' ? <Profile d={detail} email={me.user.email} semester={me.user.semester} />
                 : (tab === 'overview' ? !KEYS.every((k) => data[k]) : !data[tab]) ? <Empty>Loading...</Empty>
                 : tab === 'overview' ? <Overview d={data} />
-                : { timetable: Timetable, subjects: Subjects, attendance: Attendance, results: Results, fees: Fees, notices: Notices }[tab]({ rows: data[tab] })}
+                : { timetable: Timetable, subjects: Subjects, attendance: Attendance, results: Results, fees: Fees, notices: Notices }[tab]({ rows: data[tab], profile: { detail, email: me.user.email, semester: me.user.semester } })}
             </main>
           </div>
         </div>

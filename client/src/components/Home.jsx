@@ -1,23 +1,15 @@
 import React from 'react';
 import App from './Carousel';
 import { Link } from 'react-router-dom';
-// Main App component for the Homepage
 const Home = () => {
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-gray-800">
-      {/* Tailwind CSS CDN for styling */}
-      
-      {/* Inter font for better readability */}
       
 
       
 
-      {/* Header Section */}
-    
-      {/* Hero Section */}
       <section className="bg-[linear-gradient(to_bottom,#2E0F33,#6F2870)] text-white py-10 sm:py-12 lg:py-16 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          {/* Simple SVG pattern for background */}
           <svg className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="100%" height="100%" fill="url(#pattern0)" />
             <defs>
@@ -58,12 +50,10 @@ const Home = () => {
         </div>
       </section>
         <App />
-      {/* Features Section */}
       <section className="py-16 sm:py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl sm:text-4xl font-bold text-center text-[#6F2870] mb-12">Why Choose Us?</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Feature 1 */}
             <div className="bg-gray-100 p-8 rounded-xl shadow-md text-center hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
               <div className="flex justify-center mb-4">
                 <svg className="w-12 h-12 text-[#1F7A4D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -73,7 +63,6 @@ const Home = () => {
               <h3 className="text-xl font-semibold mb-3 text-[#6F2870]">Expert Faculty</h3>
               <p className="text-gray-700">Learn from leading experts and researchers in their respective fields.</p>
             </div>
-            {/* Feature 2 */}
             <div className="bg-gray-100 p-8 rounded-xl shadow-md text-center hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
               <div className="flex justify-center mb-4">
                 <svg className="w-12 h-12 text-[#1F7A4D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -84,7 +73,6 @@ const Home = () => {
               <h3 className="text-xl font-semibold mb-3 text-[#6F2870]">State-of-the-Art Facilities</h3>
               <p className="text-gray-700">Access modern labs, libraries, and learning spaces.</p>
             </div>
-            {/* Feature 3 */}
             <div className="bg-gray-100 p-8 rounded-xl shadow-md text-center hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
               <div className="flex justify-center mb-4">
                 <svg className="w-12 h-12 text-[#1F7A4D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -99,7 +87,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Call to Action Section */}
       <section className="bg-[linear-gradient(to_bottom,#2E0F33,#6F2870)] text-white py-16 sm:py-20 lg:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-6">Ready to Begin Your Journey?</h2>

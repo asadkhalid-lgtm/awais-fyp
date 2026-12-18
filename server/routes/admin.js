@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { requireAuth } from '../middleware/auth.js';
-import { User, StudentDetail, Subject, Timetable, Notice, Attendance, Result, Fee } from '../models/index.js';
+import { User, StudentDetail, Subject, Timetable, Notice, Attendance, Result, Fee, Notification } from '../models/index.js';
+import { notify, onNotice, onTimetable, onFee, onResult, onAttendance } from '../notify.js';
 
 const r = Router();
 r.use(requireAuth('admin'));
@@ -58,6 +59,8 @@ r.patch('/students/:id/status', async (req, res) => {
   if (semester) update.semester = Number(semester);
   const user = await User.findOneAndUpdate({ _id: req.params.id, role: 'student' }, update, { new: true }).select('-password');
   if (!user) return res.status(404).json({ message: 'Student not found.' });
+  const text = { approved: ['Registration approved', `Your registration was approved. You are in semester ${user.semester}.`], incomplete: ['Registration needs attention', 'Your registration was marked incomplete. Please update and resubmit your details.'], pending: ['Registration under review', 'Your registration is waiting for approval.'] }[newStatus];
+  await notify(user._id, { type: 'status', title: text[0], message: text[1] });
   res.json({ message: `Status updated to ${newStatus}`, user });
 });
 
@@ -65,35 +68,40 @@ r.patch('/students/:id/semester', async (req, res) => {
   const semester = Number(req.body.semester);
   if (!(semester >= 1 && semester <= 8)) return res.status(400).json({ message: 'Semester must be 1-8.' });
   const user = await User.findOneAndUpdate({ _id: req.params.id, role: 'student' }, { semester }, { new: true }).select('-password');
+  if (user) await notify(user._id, { type: 'status', title: 'Semester updated', message: `You have been moved to semester ${semester}.` });
   res.json({ message: 'Semester updated', user });
 });
 
 r.delete('/students/:id', async (req, res) => {
   const id = req.params.id;
-  await Promise.all([StudentDetail.deleteOne({ user: id }), Attendance.deleteMany({ student: id }), Result.deleteMany({ student: id }), Fee.deleteMany({ student: id })]);
+  await Promise.all([StudentDetail.deleteOne({ user: id }), Attendance.deleteMany({ student: id }), Result.deleteMany({ student: id }), Fee.deleteMany({ student: id }), Notification.deleteMany({ user: id })]);
   await User.deleteOne({ _id: id, role: 'student' });
   res.json({ message: 'Student deleted.' });
 });
 
-// Generic CRUD for the rest of the admin modules
-const crud = (path, Model, { populate = '', sort = '-createdAt' } = {}) => {
+const crud = (path, Model, { populate = '', sort = '-createdAt', after } = {}) => {
   r.get(`/${path}`, async (req, res) => {
     const filter = Object.fromEntries(Object.entries(req.query).filter(([, v]) => v !== '' && v !== undefined));
     res.json(await Model.find(filter).populate(populate).sort(sort));
   });
   r.post(`/${path}`, async (req, res) => {
-    try { res.status(201).json(await Model.create(req.body)); } catch (e) { res.status(400).json({ message: e.message }); }
+    try { const doc = await Model.create(req.body); if (after) await after(doc); res.status(201).json(doc); } catch (e) { res.status(400).json({ message: e.message }); }
   });
   r.put(`/${path}/:id`, async (req, res) => {
-    try { res.json(await Model.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true })); } catch (e) { res.status(400).json({ message: e.message }); }
+    try {
+      const before = after ? await Model.findById(req.params.id).lean() : null;
+      const doc = await Model.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+      if (after && doc) await after(doc, before);
+      res.json(doc);
+    } catch (e) { res.status(400).json({ message: e.message }); }
   });
   r.delete(`/${path}/:id`, async (req, res) => { await Model.findByIdAndDelete(req.params.id); res.json({ message: 'Deleted.' }); });
 };
 crud('subjects', Subject, { sort: 'program semester code' });
-crud('timetable', Timetable, { sort: 'program semester day startTime' });
-crud('notices', Notice);
-crud('attendance', Attendance, { populate: [{ path: 'student', select: 'email' }, { path: 'subject', select: 'name code' }] });
-crud('results', Result, { populate: [{ path: 'student', select: 'email' }, { path: 'subject', select: 'name code' }] });
-crud('fees', Fee, { populate: { path: 'student', select: 'email' } });
+crud('timetable', Timetable, { sort: 'program semester day startTime', after: onTimetable });
+crud('notices', Notice, { after: (n, before) => !before && onNotice(n) });
+crud('attendance', Attendance, { populate: [{ path: 'student', select: 'email' }, { path: 'subject', select: 'name code' }], after: onAttendance });
+crud('results', Result, { populate: [{ path: 'student', select: 'email' }, { path: 'subject', select: 'name code' }], after: onResult });
+crud('fees', Fee, { populate: { path: 'student', select: 'email' }, after: onFee });
 
 export default r;

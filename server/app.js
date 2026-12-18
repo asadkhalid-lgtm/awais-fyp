@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
-import 'express-async-errors'; // async route errors -> error handler instead of hanging
+import 'express-async-errors';
 import cors from 'cors';
 import connectDB from './db.js';
 import auth from './routes/auth.js';
@@ -9,9 +9,8 @@ import admin from './routes/admin.js';
 import chat from './routes/chat.js';
 
 const app = express();
-app.set('trust proxy', 1); // behind Vercel's proxy (correct client IP for the chat rate limit)
+app.set('trust proxy', 1); 
 
-// CLIENT_URL / ADMIN_URL can hold several comma-separated origins (no trailing slash needed)
 const origins = [process.env.CLIENT_URL, process.env.ADMIN_URL].filter(Boolean)
   .flatMap((v) => v.split(',')).map((v) => v.trim().replace(/\/$/, ''));
 app.use(cors({ origin: origins.length ? origins : true }));

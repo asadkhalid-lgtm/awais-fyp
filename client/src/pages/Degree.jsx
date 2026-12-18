@@ -1,18 +1,13 @@
 import React, { useState } from 'react';
 import { degreePrograms } from '../data/degreePrograms';
 
-// Main App component
 const Degree = () => {
-  // State to manage the currently selected program for displaying its scheme of studies
   const [selectedProgram, setSelectedProgram] = useState(null);
 
 
 
   return (
     <div className="min-h-screen bg-gray-100 font-sans text-gray-800 p-4 sm:p-6 lg:p-8">
-      {/* Tailwind CSS CDN for styling */}
-      
-      {/* Inter font for better readability */}
       
 
       <style>{`
@@ -29,7 +24,6 @@ const Degree = () => {
       </header>
 
       <main className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Program List Section */}
         <section className="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg h-fit">
           <h2 className="text-2xl font-semibold text-[#6F2870] mb-6 border-b pb-3">Our Programs</h2>
           <nav>
@@ -59,7 +53,6 @@ const Degree = () => {
           </nav>
         </section>
 
-        {/* Scheme of Studies Display Section */}
         <section className="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg">
           {selectedProgram ? (
             <>

@@ -1,6 +1,5 @@
 import mongoose from 'mongoose';
 
-// Cached connection: on Vercel (serverless) the function is re-used between requests.
 let pending = null;
 export default function connectDB() {
   if (mongoose.connection.readyState === 1) return Promise.resolve();

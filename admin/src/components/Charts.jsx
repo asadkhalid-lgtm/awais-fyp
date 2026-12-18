@@ -1,4 +1,3 @@
-// Lightweight, dependency-free charts (SVG / CSS) in the NCBA logo palette.
 export const COLORS = { green: '#1F7A4D', purple: '#6F2870', gold: '#D4A66A', dark: '#4A1A4D', lilac: '#C79CC9', red: '#C0392B', gray: '#E5E7EB' };
 export const PALETTE = [COLORS.purple, COLORS.gold, COLORS.green, COLORS.dark, '#B07A2E', '#2E9461', COLORS.lilac, '#4A1A4D'];
 
@@ -15,7 +14,6 @@ export function StatCard({ label, value, sub, color = COLORS.purple }) {
     </div>
   );
 }
-/** items: [label, value, sub?, color?] */
 export const StatGrid = ({ items }) => (
   <div className={`grid grid-cols-2 gap-3 sm:gap-4 mb-6 ${items.length % 4 !== 0 && items.length % 3 === 0 ? 'lg:grid-cols-3' : 'xl:grid-cols-4'}`}>
     {items.map(([label, value, sub, color]) => <StatCard key={label} label={label} value={value} sub={sub} color={color} />)}
@@ -29,7 +27,6 @@ export const Panel = ({ title, children, className = '' }) => (
 );
 export const Empty = () => <p className="text-gray-400 text-sm py-6 text-center">No data yet</p>;
 
-/** data: [{ label, value, color?, text? }] */
 export function HBar({ data, max, unit = '' }) {
   if (!data.length) return <Empty />;
   const top = max ?? Math.max(...data.map((d) => d.value), 1);
@@ -63,7 +60,6 @@ export function VBar({ data, max, unit = '', height = 150, color = COLORS.purple
   );
 }
 
-/** data: [{ label, value, color? }] */
 export function Donut({ data, center, format = (n) => n }) {
   const total = data.reduce((s, d) => s + d.value, 0);
   const R = 40, C = 2 * Math.PI * R;

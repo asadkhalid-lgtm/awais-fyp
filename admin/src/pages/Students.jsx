@@ -8,7 +8,7 @@ export default function Students() {
   const [filter, setFilter] = useState('all');
   const [msg, setMsg] = useState('');
   const [error, setError] = useState('');
-  const [sem, setSem] = useState({}); // chosen semester per student
+  const [sem, setSem] = useState({});
   const load = () => api('/admin/students').then(setUsers).catch((e) => setError(e.message));
   useEffect(() => { load(); }, []);
 

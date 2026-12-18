@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import { requireAuth } from '../middleware/auth.js';
-import { StudentDetail, Subject, Timetable, Notice, Attendance, Result, Fee } from '../models/index.js';
+import { StudentDetail, Subject, Timetable, Notice, Attendance, Result, Fee, Notification } from '../models/index.js';
+import { notify } from '../notify.js';
 
 const r = Router();
 r.use(requireAuth('student'));
 
-// Student sees only data of their own program + semester, and only once approved.
 const approvedOnly = async (req, res, next) => {
   if (req.user.registrationStatus !== 'approved') return res.status(403).json({ message: 'Registration not approved yet.' });
   req.detail = await StudentDetail.findOne({ user: req.user._id });
@@ -28,8 +28,17 @@ r.post('/details', async (req, res) => {
   const detail = await StudentDetail.findOneAndUpdate({ user: req.user._id }, data, { upsert: true, new: true, runValidators: true });
   req.user.registrationStatus = 'pending';
   await req.user.save();
+  await notify(req.user._id, { type: 'registration', title: 'Registration submitted', message: 'Your details were submitted and are waiting for admin approval.' });
   res.json({ message: 'Details submitted. Awaiting approval.', studentDetail: detail, newStatus: 'pending' });
 });
+
+r.get('/notifications', async (req, res) => {
+  const [items, unread] = await Promise.all([Notification.find({ user: req.user._id }).sort('-createdAt').limit(50), Notification.countDocuments({ user: req.user._id, read: false })]);
+  res.json({ items, unread });
+});
+r.patch('/notifications/read-all', async (req, res) => { await Notification.updateMany({ user: req.user._id, read: false }, { read: true }); res.json({ message: 'All marked as read.' }); });
+r.patch('/notifications/:id/read', async (req, res) => { await Notification.updateOne({ _id: req.params.id, user: req.user._id }, { read: true }); res.json({ message: 'Marked as read.' }); });
+r.delete('/notifications', async (req, res) => { await Notification.deleteMany({ user: req.user._id }); res.json({ message: 'Notifications cleared.' }); });
 
 r.use(approvedOnly);
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

@@ -1,10 +1,6 @@
 import React, { useState } from 'react';
-// In a real Next.js app, you would install these with: npm install lucide-react
-// For this example, we'll use placeholder SVGs.
-// PASTE the `src` link from Google Maps > Share > Embed a map > Copy HTML here.
-// While this is empty, a "View on Google Maps" card is shown instead of the iframe.
 const MAP_EMBED_SRC = '';
-const MAP_LINK = 'https://www.google.com/maps/place/NCBA%26E+FLC/@31.529385,74.3346464,19z/data=!4m14!1m7!3m6!1s0x3919045f0de514f7:0x225ffefa1e47f17!2sNational+College+of+Business+Administration+%26+Economics+(NCBA%26E)+Alhamra+University+Main+Campus!8m2!3d31.5156711!4d74.3395709!16s%2Fg%2F1jglyhpkn!3m5!1s0x39190551053abab9:0x23a8cbb22a0699d7!8m2!3d31.5297494!4d74.335207!16s%2Fg%2F11lgm0xcsl?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D';
+const MAP_LINK = 'https://www.google.com/maps/place/National+College+of+Business+Administration+%26+Economics+(NCBA%26E)+Alhamra+University+Main+Campus/data=!4m2!3m1!1s0x0:0x225ffefa1e47f17';
 
 const icons = {
   Building2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>,
@@ -16,14 +12,12 @@ const icons = {
   Mail: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>,
   MapPin: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>,
 };
-// Component: Contact Us Page
 const ContactUs = () => {
     const [formStatus, setFormStatus] = useState('');
 
     const handleSubmit = (e) => {
         e.preventDefault();
         setFormStatus('sending');
-        // Simulate a network request
         setTimeout(() => {
             setFormStatus('success');
             e.target.reset();
@@ -44,7 +38,6 @@ const ContactUs = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             
-            {/* --- Contact Form --- */}
             <div className="lg:col-span-2 bg-white p-8 rounded-lg shadow-lg">
               <h2 className="text-2xl font-bold mb-6">Send us a Message</h2>
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -79,7 +72,6 @@ const ContactUs = () => {
               </form>
             </div>
 
-            {/* --- Contact Info & Map --- */}
             <div className="space-y-8">
               <div className="bg-white p-8 rounded-lg shadow-lg">
                 <h3 className="text-xl font-bold mb-4">Contact Information</h3>
@@ -90,7 +82,7 @@ const ContactUs = () => {
                   </div>
                   <div className="flex items-center">
                     <icons.Phone className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />
-                    <p className="ml-3">+923255553557</p>
+                    <p className="ml-3">+92 325 5553557</p>
                   </div>
                   <div className="flex items-center">
                     <icons.Mail className="flex-shrink-0 h-6 w-6 text-[#1F7A4D]" />

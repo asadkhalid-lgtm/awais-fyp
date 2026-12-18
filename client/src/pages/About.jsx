@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-// In a real Next.js app, you would install these with: npm install lucide-react
-// For this example, we'll use placeholder SVGs.
 const icons = {
   Building2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>,
   BookOpen: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>,
@@ -12,7 +10,6 @@ const icons = {
   MapPin: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>,
 };
 
-// Component: About Us Page
 const AboutUs = () => {
   const leadership = [
     { name: 'Dr. Awais ', title: 'President & Vice-Chancellor', imageUrl: '/download.png' },
@@ -22,7 +19,6 @@ const AboutUs = () => {
 
   return (
     <div className="bg-gray-50 font-sans text-gray-800">
-      {/* --- Hero Section --- */}
       <header className="relative bg-cover bg-center h-[50vh] text-white bg-[#2E0F33]" >
         <div className="absolute inset-0 bg-[#2E0F33]/65 flex items-center justify-center">
           <div className="text-center px-4">
@@ -35,7 +31,6 @@ const AboutUs = () => {
       <main className="py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* --- Mission & Vision Section --- */}
           <section className="grid md:grid-cols-2 gap-12 mb-20">
             <div className="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
               <div className="flex items-center text-[#B07A2E] mb-4">
@@ -57,7 +52,6 @@ const AboutUs = () => {
             </div>
           </section>
 
-          {/* --- History Section --- */}
           <section className="flex flex-col lg:flex-row items-center gap-12 mb-20">
             <div className="lg:w-1/2">
               <div className="flex items-center text-[#B07A2E] mb-4">
@@ -76,7 +70,6 @@ const AboutUs = () => {
             </div>
           </section>
 
-          {/* --- Leadership Section --- */}
           <section>
             <div className="text-center mb-12">
               <div className="flex items-center justify-center text-[#B07A2E] mb-4">

@@ -46,7 +46,6 @@ const base = [
 },
 ];
 
-// ---- Additional BS programs ----
 const extra = [
  {
   "id": "se",

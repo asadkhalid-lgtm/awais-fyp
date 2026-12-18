@@ -6,29 +6,23 @@ import { StatGrid } from './Charts.jsx';
 export { PROGRAMS };
 export const SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-/**
- * Generic add/edit/delete screen.
- * fields: { key, label, type: text|number|date|textarea|select|student|subject, options?, required? }
- * columns: { label, render(row) }
- * filters: keys of select-type fields used to filter the list (query string)
- */
 export default function Crud({ title, endpoint, fields, columns, filters = [], defaults = {}, summary }) {
   const [rows, setRows] = useState([]);
   const [students, setStudents] = useState([]);
   const [subjects, setSubjects] = useState([]);
   const [filter, setFilter] = useState({});
-  const [form, setForm] = useState(null); // null = closed
+  const [form, setForm] = useState(null);
   const [error, setError] = useState('');
   const needStudents = fields.some((f) => f.type === 'student');
   const needSubjects = fields.some((f) => f.type === 'subject');
 
   const qs = new URLSearchParams(Object.entries(filter).filter(([, v]) => v)).toString();
   const load = () => api(`/admin/${endpoint}${qs ? `?${qs}` : ''}`).then(setRows).catch((e) => setError(e.message));
-  useEffect(() => { load(); }, [qs]); // eslint-disable-line
+  useEffect(() => { load(); }, [qs]);
   useEffect(() => {
     if (needStudents) api('/admin/students').then((s) => setStudents(s.filter((x) => x.registrationStatus === 'approved')));
     if (needSubjects) api('/admin/subjects').then(setSubjects);
-  }, []); // eslint-disable-line
+  }, []);
 
   const optionsFor = (f) => f.type === 'student' ? students.map((s) => [s._id, `${s.studentDetail?.fullName || s.email} (Sem ${s.semester})`])
     : f.type === 'subject' ? subjects.map((s) => [s._id, `${s.name} — ${s.program} S${s.semester}`])
