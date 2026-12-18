@@ -13,13 +13,33 @@ const ago = (d) => {
   if (s < 86400) return `${Math.floor(s / 3600)} hr ago`; return new Date(d).toLocaleDateString('en-GB');
 };
 
-export default function NotificationBell({ onOpenTab }) {
+const POLL_MS = 10000; // check for new notifications every 10 seconds
+
+export default function NotificationBell({ onOpenTab, onNew }) {
   const [open, setOpen] = useState(false);
   const [data, setData] = useState({ items: [], unread: 0 });
   const box = useRef(null);
+  const seen = useRef(null);   // ids already known; null until first load
+  const onNewRef = useRef(onNew);
+  onNewRef.current = onNew;
 
-  const load = () => api('/student/notifications').then(setData).catch(() => {});
-  useEffect(() => { load(); const t = setInterval(load, 30000); return () => clearInterval(t); }, []);
+  const load = () => api('/student/notifications').then((res) => {
+    setData(res);
+    const ids = new Set(res.items.map((n) => n._id));
+    if (seen.current) {
+      const fresh = res.items.filter((n) => !seen.current.has(n._id));
+      if (fresh.length && onNewRef.current) onNewRef.current(fresh.map((n) => n.type)); // tell dashboard to refresh its data
+    }
+    seen.current = ids;
+  }).catch(() => {});
+
+  useEffect(() => {
+    load();
+    const t = setInterval(() => { if (!document.hidden) load(); }, POLL_MS);
+    const wake = () => { if (!document.hidden) load(); }; // refresh instantly when the student returns to the tab
+    document.addEventListener('visibilitychange', wake); window.addEventListener('focus', wake);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', wake); window.removeEventListener('focus', wake); };
+  }, []);
   useEffect(() => {
     const close = (e) => box.current && !box.current.contains(e.target) && setOpen(false);
     document.addEventListener('mousedown', close); return () => document.removeEventListener('mousedown', close);

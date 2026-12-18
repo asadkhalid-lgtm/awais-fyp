@@ -216,11 +216,21 @@ export default function Dashboard() {
   useEffect(() => { loadMe(); }, []);
 
   const KEYS = ['timetable', 'subjects', 'attendance', 'results', 'fees', 'notices'];
+  const fetchKeys = (keys, quiet) => keys.forEach((k) =>
+    api(`/student/${k}`).then((rows) => setData((d) => ({ ...d, [k]: rows }))).catch((e) => { if (!quiet) setError(e.message); }));
+
+  // Always re-fetch when a tab is opened (cached data stays visible meanwhile, so no flicker)
   useEffect(() => {
     if (status !== 'approved' || tab === 'profile') return;
-    const need = (tab === 'overview' ? KEYS : [tab]).filter((k) => !data[k]);
-    need.forEach((k) => api(`/student/${k}`).then((rows) => setData((d) => ({ ...d, [k]: rows }))).catch((e) => setError(e.message)));
+    fetchKeys(tab === 'overview' ? KEYS : [tab]);
   }, [tab, status]);
+
+  // Called by the notification bell when new notifications arrive: refresh the matching data without reload
+  const TYPE_KEY = { notice: 'notices', timetable: 'timetable', fee: 'fees', result: 'results', attendance: 'attendance' };
+  const onNewNotifications = (types) => {
+    if (types.includes('status')) { loadMe(); fetchKeys(KEYS, true); return; } // approval / semester change affects everything
+    fetchKeys([...new Set(types.map((t) => TYPE_KEY[t]).filter(Boolean))], true);
+  };
 
   const logout = () => { signOut(); navigate('/sign-in'); };
   if (status === 'loading') return <div className="min-h-screen flex items-center justify-center text-gray-600">Loading dashboard...</div>;
@@ -241,7 +251,7 @@ export default function Dashboard() {
             <div className="leading-tight min-w-0"><div className="text-sm font-semibold text-gray-900 truncate">NCBA&E</div><div className="text-xs text-gray-500">Student Portal</div></div>
           </Link>
           <div className="flex items-center gap-3 text-sm">
-            <NotificationBell onOpenTab={(t) => status === 'approved' && TABS.some(([k]) => k === t) && setTab(t)} />
+            <NotificationBell onNew={onNewNotifications} onOpenTab={(t) => status === 'approved' && TABS.some(([k]) => k === t) && setTab(t)} />
             <span className="hidden md:inline text-gray-600">{loggedInUser?.email}</span>
             <button onClick={logout} className="px-3.5 py-1.5 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-50 font-medium transition">Sign out</button>
           </div>
