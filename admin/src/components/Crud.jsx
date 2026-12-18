@@ -13,8 +13,9 @@ export default function Crud({ title, endpoint, fields, columns, filters = [], d
   const [filter, setFilter] = useState({});
   const [form, setForm] = useState(null);
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
   const needStudents = fields.some((f) => f.type === 'student');
-  const needSubjects = fields.some((f) => f.type === 'subject');
+  const needSubjects = fields.some((f) => ['subject', 'subjectName'].includes(f.type));
 
   const qs = new URLSearchParams(Object.entries(filter).filter(([, v]) => v)).toString();
   const load = () => api(`/admin/${endpoint}${qs ? `?${qs}` : ''}`).then(setRows).catch((e) => setError(e.message));
@@ -26,19 +27,34 @@ export default function Crud({ title, endpoint, fields, columns, filters = [], d
 
   const optionsFor = (f) => f.type === 'student' ? students.map((s) => [s._id, `${s.studentDetail?.fullName || s.email} (Sem ${s.semester})`])
     : f.type === 'subject' ? subjects.map((s) => [s._id, `${s.name} — ${s.program} S${s.semester}`])
+    : f.type === 'subjectName' ? (() => {
+        const names = subjects.filter((s) => s.program === form?.program && s.semester === Number(form?.semester)).map((s) => s.name);
+        if (form?.[f.key] && !names.includes(form[f.key])) names.unshift(form[f.key]);
+        return names.map((n) => [n, n]);
+      })()
     : f.options.map((o) => (Array.isArray(o) ? o : [o, o]));
+
+  const change = (f, value) => {
+    const next = { ...form, [f.key]: value };
+    const sf = fields.find((x) => x.type === 'subjectName');
+    if (sf && (f.key === 'program' || f.key === 'semester')) next[sf.key] = '';
+    if (f.type === 'subjectName') { const s = subjects.find((x) => x.name === value && x.program === form.program && x.semester === Number(form.semester)); if (s?.teacher && fields.some((x) => x.key === 'teacher') && !form.teacher) next.teacher = s.teacher; }
+    setForm(next);
+  };
 
   const save = async (e) => {
     e.preventDefault(); setError('');
+    if (saving) return;
     const body = { ...form }; delete body._id; delete body.__v; delete body.createdAt; delete body.updatedAt;
     for (const f of fields) {
       if (['student', 'subject'].includes(f.type) && body[f.key]?._id) body[f.key] = body[f.key]._id;
       if (f.type === 'number' && body[f.key] !== '') body[f.key] = Number(body[f.key]);
     }
+    setSaving(true);
     try {
       await api(`/admin/${endpoint}${form._id ? `/${form._id}` : ''}`, { method: form._id ? 'PUT' : 'POST', body });
       setForm(null); load();
-    } catch (err) { setError(err.message); }
+    } catch (err) { setError(err.message); } finally { setSaving(false); }
   };
   const remove = async (r) => { if (!confirm('Delete this record?')) return; await api(`/admin/${endpoint}/${r._id}`, { method: 'DELETE' }); load(); };
   const edit = (r) => setForm({ ...r, ...Object.fromEntries(fields.filter((f) => f.type === 'date' && r[f.key]).map((f) => [f.key, String(r[f.key]).slice(0, 10)])) });
@@ -80,14 +96,14 @@ export default function Crud({ title, endpoint, fields, columns, filters = [], d
             {fields.map((f) => (
               <div key={f.key}><label className="block text-sm font-medium text-gray-700 mb-1">{f.label}</label>
                 {f.type === 'textarea' ? <textarea rows="4" className={cls} value={form[f.key] ?? ''} required={f.required !== false} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })} />
-                : ['select', 'student', 'subject'].includes(f.type) ? (
-                  <select className={cls} required={f.required !== false} value={form[f.key]?._id ?? form[f.key] ?? ''} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}>
-                    <option value="">Select…</option>{optionsFor(f).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+                : ['select', 'student', 'subject', 'subjectName'].includes(f.type) ? (
+                  <select className={cls} required={f.required !== false} disabled={f.type === 'subjectName' && !(form.program && form.semester)} value={form[f.key]?._id ?? form[f.key] ?? ''} onChange={(e) => change(f, e.target.value)}>
+                    <option value="">{f.type === 'subjectName' && !(form.program && form.semester) ? 'Select program & semester first' : 'Select…'}</option>{optionsFor(f).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
                 ) : <input className={cls} type={f.type || 'text'} step={f.type === 'number' ? 'any' : undefined} required={f.required !== false} value={form[f.key] ?? ''} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })} />}
               </div>))}
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={() => setForm(null)} className="px-4 py-2 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-medium">Cancel</button>
-              <button className="px-5 py-2 rounded-md bg-[#1F7A4D] hover:bg-[#17603B] text-white text-sm font-medium">Save</button></div>
+              <button disabled={saving} className="px-5 py-2 rounded-md bg-[#1F7A4D] hover:bg-[#17603B] text-white text-sm font-medium disabled:opacity-60">{saving ? 'Saving…' : 'Save'}</button></div>
           </form>
         </div>)}
     </div>

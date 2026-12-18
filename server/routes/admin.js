@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { requireAuth } from '../middleware/auth.js';
 import { User, StudentDetail, Subject, Timetable, Notice, Attendance, Result, Fee, Notification } from '../models/index.js';
-import { notify, onNotice, onTimetable, onFee, onResult, onAttendance } from '../notify.js';
+import { notify, onResultsBulk, onNotice, onTimetable, onFee, onResult, onAttendance } from '../notify.js';
 
 const r = Router();
 r.use(requireAuth('admin'));
@@ -79,13 +79,56 @@ r.delete('/students/:id', async (req, res) => {
   res.json({ message: 'Student deleted.' });
 });
 
-const crud = (path, Model, { populate = '', sort = '-createdAt', after } = {}) => {
+r.post('/subjects/teachers', async (req, res) => {
+  const { entries } = req.body;
+  if (!Array.isArray(entries) || !entries.length) return res.status(400).json({ message: 'No subjects to update.' });
+  const subs = await Subject.find({ _id: { $in: entries.map((e) => e.subject) } }).lean();
+  const byId = Object.fromEntries(subs.map((s) => [String(s._id), s]));
+  const ops = [], ttOps = [];
+  for (const e of entries) {
+    const s = byId[String(e.subject)]; if (!s) continue;
+    const teacher = String(e.teacher || '').trim();
+    if (teacher === (s.teacher || '')) continue;
+    ops.push({ updateOne: { filter: { _id: s._id }, update: { $set: { teacher } } } });
+    ttOps.push({ updateMany: { filter: { program: s.program, semester: s.semester, subject: s.name }, update: { $set: { teacher } } } });
+  }
+  if (!ops.length) return res.json({ message: 'No changes to save.' });
+  await Subject.bulkWrite(ops);
+  await Timetable.bulkWrite(ttOps);
+  res.json({ message: `Teacher updated for ${ops.length} subject(s).` });
+});
+
+r.post('/results/bulk', async (req, res) => {
+  const { student, entries } = req.body;
+  if (!student || !Array.isArray(entries)) return res.status(400).json({ message: 'Student and marks are required.' });
+  if (!(await User.exists({ _id: student, role: 'student' }))) return res.status(404).json({ message: 'Student not found.' });
+  const ops = [];
+  for (const e of entries) {
+    const m = ['midterm', 'sessional', 'final'].map((k) => Number(e[k] || 0));
+    if (e.midterm === '' && e.sessional === '' && e.final === '') continue;
+    if (m.some((n) => Number.isNaN(n) || n < 0) || m.reduce((a, b) => a + b, 0) > 100) return res.status(400).json({ message: 'Marks must be 0 or more and the total of each subject cannot exceed 100.' });
+    ops.push({ updateOne: { filter: { student, subject: e.subject }, update: { $set: { midterm: m[0], sessional: m[1], final: m[2] } }, upsert: true } });
+  }
+  if (!ops.length) return res.status(400).json({ message: 'Enter marks for at least one subject.' });
+  await Result.bulkWrite(ops);
+  await onResultsBulk(student, ops.length);
+  res.json({ message: `${ops.length} result(s) saved.` });
+});
+
+const crud = (path, Model, { populate = '', sort = '-createdAt', after, key } = {}) => {
   r.get(`/${path}`, async (req, res) => {
     const filter = Object.fromEntries(Object.entries(req.query).filter(([, v]) => v !== '' && v !== undefined));
     res.json(await Model.find(filter).populate(populate).sort(sort));
   });
   r.post(`/${path}`, async (req, res) => {
-    try { const doc = await Model.create(req.body); if (after) await after(doc); res.status(201).json(doc); } catch (e) { res.status(400).json({ message: e.message }); }
+    try {
+      if (key) {
+        const r = await Model.findOneAndUpdate(Object.fromEntries(key.map((k) => [k, req.body[k]])), req.body, { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true, includeResultMetadata: true });
+        if (after) await after(r.value, r.lastErrorObject?.updatedExisting ? {} : undefined);
+        return res.status(r.lastErrorObject?.updatedExisting ? 200 : 201).json(r.value);
+      }
+      const doc = await Model.create(req.body); if (after) await after(doc); res.status(201).json(doc);
+    } catch (e) { res.status(400).json({ message: e.message }); }
   });
   r.put(`/${path}/:id`, async (req, res) => {
     try {
@@ -98,10 +141,10 @@ const crud = (path, Model, { populate = '', sort = '-createdAt', after } = {}) =
   r.delete(`/${path}/:id`, async (req, res) => { await Model.findByIdAndDelete(req.params.id); res.json({ message: 'Deleted.' }); });
 };
 crud('subjects', Subject, { sort: 'program semester code' });
-crud('timetable', Timetable, { sort: 'program semester day startTime', after: onTimetable });
+crud('timetable', Timetable, { sort: 'program semester day startTime', after: onTimetable, key: ['program', 'semester', 'day', 'startTime', 'subject'] });
 crud('notices', Notice, { after: (n, before) => !before && onNotice(n) });
-crud('attendance', Attendance, { populate: [{ path: 'student', select: 'email' }, { path: 'subject', select: 'name code' }], after: onAttendance });
-crud('results', Result, { populate: [{ path: 'student', select: 'email' }, { path: 'subject', select: 'name code' }], after: onResult });
+crud('attendance', Attendance, { populate: [{ path: 'student', select: 'email' }, { path: 'subject', select: 'name code' }], after: onAttendance, key: ['student', 'subject'] });
+crud('results', Result, { populate: [{ path: 'student', select: 'email' }, { path: 'subject', select: 'name code' }], after: onResult, key: ['student', 'subject'] });
 crud('fees', Fee, { populate: { path: 'student', select: 'email' }, after: onFee });
 
 export default r;

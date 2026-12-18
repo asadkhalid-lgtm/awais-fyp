@@ -38,3 +38,4 @@ export const onAttendance = safe(async (a) => {
   await notify(a.student, { type: 'attendance', title: 'Attendance updated', message: `${s?.name || 'Subject'}: ${a.attended} of ${a.totalClasses} classes (${pct}%).`, link: 'attendance' });
   if (a.totalClasses && pct < 75) await notify(a.student, { type: 'attendance', title: 'Low attendance warning', message: `Your attendance in ${s?.name || 'a subject'} is ${pct}%, below the required 75%.`, link: 'attendance' });
 });
+export const onResultsBulk = safe(async (student, count) => notify(student, { type: 'result', title: 'Results published', message: `Results for ${count} subject${count > 1 ? 's' : ''} have been published.`, link: 'results' }));
